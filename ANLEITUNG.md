@@ -32,60 +32,67 @@ Salt und Nonce werden bei jedem Lauf neu gezogen. Derselbe Text ist daher nie
 zweimal gleich verschlüsselt — aus der Git-Historie lässt sich nicht ablesen,
 ob sich ein Inhalt geändert hat.
 
-### Einmalige Einrichtung
+### Einen geschützten Beitrag schreiben — im Browser
+
+Das ist der einfachste Weg: **keine Installation, kein Python, kein pip.**
+
+Öffne das Werkzeug:
+
+```
+https://jonasweiler-dotcom.github.io/jonas_blog/werkzeug/verschluesseln.html
+```
+
+Oder, wenn du das Repository lokal hast, die Datei `werkzeug/verschluesseln.html`
+per Doppelklick. Beides funktioniert — auch ohne Internetverbindung.
+
+Dann:
+
+1. Titel, Datum und Teaser eintragen, Text in Markdown schreiben
+   (oder über „Aus Datei laden …" eine fertige `.md` einlesen).
+2. Passwort zweimal eingeben, auf **Verschlüsseln** klicken.
+3. Die beiden erzeugten Dateien herunterladen.
+4. Sie ins Repository legen:
+   - `<name>.json` → nach `assets/protected/`
+   - `<name>.md` → nach `_posts/` (mit Datum) oder ins Hauptverzeichnis (ohne)
+
+Hochladen geht ohne jedes Werkzeug direkt auf github.com über
+**Add file → Upload files**.
+
+Die Seite lädt nichts nach und sendet nichts: Text und Passwort verlassen
+deinen Rechner nicht.
+
+**Zum Datum:** Ein Datum in der Zukunft blendet den Beitrag bis dahin aus —
+praktisch zum Vorschreiben, aber eine Stolperfalle, wenn er sofort sichtbar
+sein soll.
+
+### Alternativer Weg: das Python-Skript
+
+Nur falls du Python ohnehin nutzt. Es erzeugt die gleichen Dateien.
 
 ```bash
 pip install -r scripts/requirements.txt
 ```
 
-### Einen geschützten Beitrag schreiben
-
-**Schritt 1:** Entwurf in `_protected_src/` anlegen. Dieser Ordner ist in
-`.gitignore` eingetragen und wird **niemals** committet.
-
-Für einen Blogbeitrag (Dateiname beginnt mit dem Datum):
-
-```
-_protected_src/2026-12-24-mein-privater-beitrag.md
-```
-
-Für eine normale Unterseite (ohne Datum im Namen):
-
-```
-_protected_src/notizen.md
-```
-
-Inhalt der Datei:
+Entwurf in `_protected_src/` ablegen (dieser Ordner ist in `.gitignore`
+eingetragen und wird nie committet):
 
 ```markdown
 ---
 title: "Titel des Beitrags"
 date: 2026-12-24
 teaser: "Was in der Übersicht steht, solange der Beitrag zu ist."
-protected_hint: "Optionaler eigener Text im Passwort-Dialog."
 ---
 
-Hier steht der eigentliche Text. Ganz normales Markdown.
+Hier steht der eigentliche Text.
 ```
 
-**Schritt 2:** Verschlüsseln.
+Dann verschlüsseln:
 
 ```bash
 python3 scripts/protect.py
 ```
 
-Das Skript fragt nach dem Passwort und erzeugt zwei Dateien:
-
-- `assets/protected/<name>.json` — der verschlüsselte Inhalt
-- `_posts/<name>.md` bzw. `<name>.md` — die öffentliche Hülle
-
-Nur eine einzelne Datei verschlüsseln:
-
-```bash
-python3 scripts/protect.py 2026-12-24-mein-privater-beitrag.md
-```
-
-**Schritt 3:** Committen und pushen.
+Und committen:
 
 ```bash
 git add assets/protected _posts *.md
@@ -125,9 +132,10 @@ willst, verschlüssle ihn mit `protect.py <datei>` und einem eigenen Passwort.
 ### Passwort ändern
 
 Das Passwort steckt im Ciphertext. Zum Ändern verschlüsselst du die Beiträge
-neu — die Klartext-Fassungen in `_protected_src/` brauchst du dafür noch.
-**Lösche diesen Ordner also nicht.** Leg am besten ein Backup an einem Ort an,
-der nicht im Repository liegt (Passwortmanager, verschlüsseltes Laufwerk).
+neu — und dafür brauchst du die **Klartext-Fassungen**. Bewahre sie auf, etwa
+in `_protected_src/` (dieser Ordner wird nie committet) oder an einem anderen
+sicheren Ort außerhalb des Repositorys. Ohne sie lässt sich das Passwort nicht
+mehr wechseln.
 
 Wer einen Beitrag bereits entschlüsselt hat, hat ihn natürlich gelesen — ein
 neues Passwort macht das nicht rückgängig.

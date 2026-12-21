@@ -1,0 +1,645 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beitrag verschlüsseln · Jonas Blog</title>
+<!-- Dieses Werkzeug wird mit veroeffentlicht, damit es ohne lokalen Klon des
+     Repositorys erreichbar ist - etwa wenn Beitraege ueber die
+     GitHub-Weboberflaeche hochgeladen werden. Es enthaelt kein Geheimnis:
+     ohne Schreibzugriff auf das Repository nuetzt es niemandem. Aus
+     Suchmaschinen bleibt es trotzdem heraus. -->
+<meta name="robots" content="noindex, nofollow">
+<!--
+  ===========================================================================
+  Werkzeug zum Verschluesseln geschuetzter Beitraege.
+
+  Diese Datei laeuft vollstaendig im Browser und braucht keine Installation -
+  kein Python, kein pip, kein Node. Einfach per Doppelklick oeffnen.
+
+  Sie ist das Gegenstueck zu assets/js/protected.js und benutzt dieselben
+  Verfahren und Parameter wie scripts/protect.py:
+
+      PBKDF2-HMAC-SHA256, 600.000 Iterationen, 16-Byte-Salt
+      AES-256-GCM mit 12-Byte-Nonce
+
+  Beide Werkzeuge erzeugen austauschbare Dateien.
+
+  WICHTIG: Nichts von dem, was du hier eingibst, verlaesst deinen Rechner.
+  Die Datei laedt nichts nach und sendet nichts. Du kannst sie auch ohne
+  Internetverbindung benutzen.
+  ===========================================================================
+-->
+<style>
+  :root {
+    --bg: #f8f1e7;
+    --surface: #fffdfa;
+    --text: #2d211b;
+    --text-soft: #5c4a3f;
+    --text-muted: #9a8676;
+    --accent: #b85c38;
+    --accent-hover: #963f1f;
+    --accent-soft: #f5e3d3;
+    --border: #e2d2bd;
+    --ok: #3f6b45;
+    --error: #a3341c;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 2.5rem 1.25rem 4rem;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--text);
+    background: var(--bg);
+  }
+
+  .wrap { max-width: 760px; margin: 0 auto; }
+
+  h1 {
+    margin: 0 0 0.35rem;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 1.9rem;
+    font-weight: 600;
+  }
+
+  .lead { margin: 0 0 2rem; color: var(--text-soft); }
+
+  fieldset {
+    margin: 0 0 1.25rem;
+    padding: 1.5rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+  }
+
+  legend {
+    padding: 0 0.6rem;
+    font-weight: 600;
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  label { display: block; margin: 0 0 1rem; font-size: 0.9rem; font-weight: 600; }
+  label:last-child { margin-bottom: 0; }
+  label .hint { display: block; font-weight: 400; color: var(--text-muted); font-size: 0.82rem; }
+
+  input[type=text], input[type=date], input[type=password], textarea {
+    display: block;
+    width: 100%;
+    margin-top: 0.4rem;
+    padding: 0.6rem 0.8rem;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+  }
+
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+  }
+
+  textarea {
+    min-height: 260px;
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.88rem;
+    line-height: 1.6;
+    resize: vertical;
+  }
+
+  .row { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .row > label { flex: 1 1 200px; }
+
+  button {
+    padding: 0.75rem 1.6rem;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+
+  button:hover { background: var(--accent-hover); }
+  button:disabled { background: var(--text-muted); cursor: progress; }
+
+  .secondary {
+    padding: 0.45rem 0.9rem;
+    font-size: 0.85rem;
+    color: var(--accent);
+    background: transparent;
+    border: 1px solid var(--border);
+  }
+  .secondary:hover { background: var(--accent-soft); color: var(--accent-hover); }
+
+  #status { margin: 1rem 0 0; min-height: 1.5rem; font-size: 0.92rem; }
+  #status.ok    { color: var(--ok); }
+  #status.error { color: var(--error); }
+  #status.busy  { color: var(--text-muted); }
+
+  #ergebnis { display: none; }
+
+  .datei {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 0.8rem;
+    padding: 1rem;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+
+  .datei code {
+    font-family: 'SF Mono', Menlo, Consolas, monospace;
+    font-size: 0.85rem;
+    color: var(--accent);
+  }
+
+  .datei .ziel { display: block; font-size: 0.8rem; color: var(--text-muted); }
+
+  .warnung {
+    margin: 0.75rem 0 0;
+    padding: 0.85rem 1rem;
+    font-size: 0.86rem;
+    color: var(--text-soft);
+    background: var(--accent-soft);
+    border-radius: 8px;
+  }
+
+  ol.schritte { margin: 0.5rem 0 0; padding-left: 1.3rem; font-size: 0.9rem; color: var(--text-soft); }
+  ol.schritte li { margin-bottom: 0.35rem; }
+  ol.schritte code {
+    padding: 0.1rem 0.35rem;
+    font-size: 0.85em;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>Beitrag verschlüsseln</h1>
+  <p class="lead">
+    Läuft vollständig in deinem Browser — nichts wird hochgeladen, nichts
+    nachgeladen. Funktioniert auch offline.
+  </p>
+
+  <form id="formular">
+
+    <fieldset>
+      <legend>Beitrag</legend>
+
+      <div class="row">
+        <label>
+          Titel
+          <span class="hint">Bleibt öffentlich sichtbar.</span>
+          <input type="text" id="titel" required placeholder="Gedanken zum Jahreswechsel">
+        </label>
+
+        <label>
+          Datum
+          <span class="hint">
+            Leer lassen für eine Seite statt eines Beitrags. Ein Datum in der
+            Zukunft blendet den Beitrag bis dahin aus.
+          </span>
+          <input type="date" id="datum">
+        </label>
+      </div>
+
+      <label>
+        Teaser
+        <span class="hint">Steht in der Übersicht, solange der Beitrag zu ist. Optional.</span>
+        <input type="text" id="teaser" placeholder="Ein paar private Zeilen zum Jahresende.">
+      </label>
+
+      <label>
+        Text
+        <span class="hint">
+          Markdown: <code>## Überschrift</code>, <code>**fett**</code>,
+          <code>*kursiv*</code>, <code>- Liste</code>, <code>&gt; Zitat</code>,
+          <code>[Link](url)</code>
+        </span>
+        <textarea id="inhalt" required placeholder="Hier steht der eigentliche Text …"></textarea>
+      </label>
+
+      <button type="button" class="secondary" id="datei-laden">Aus Datei laden …</button>
+      <input type="file" id="datei-eingabe" accept=".md,.markdown,.txt" hidden>
+    </fieldset>
+
+    <fieldset>
+      <legend>Passwort</legend>
+
+      <div class="row">
+        <label>
+          Passwort
+          <input type="password" id="passwort" required autocomplete="new-password">
+        </label>
+        <label>
+          Wiederholen
+          <input type="password" id="passwort2" required autocomplete="new-password">
+        </label>
+      </div>
+
+      <p class="warnung">
+        Der verschlüsselte Beitrag liegt öffentlich im Repository. Wer ihn
+        knacken will, kann Passwörter <strong>offline</strong> durchprobieren —
+        es gibt keine Sperre nach zehn Fehlversuchen. Die 600.000
+        PBKDF2-Iterationen machen jeden Versuch teuer, ersetzen aber kein gutes
+        Passwort. Nimm eine Passphrase aus vier zufälligen Wörtern
+        (<code>korb-anker-zimt-ruder</code>) statt acht kryptischer Zeichen.
+      </p>
+    </fieldset>
+
+    <button type="submit" id="los">Verschlüsseln</button>
+    <p id="status" role="status" aria-live="polite"></p>
+
+  </form>
+
+  <fieldset id="ergebnis">
+    <legend>Fertig</legend>
+
+    <div class="datei">
+      <div>
+        <code id="name-json"></code>
+        <span class="ziel">gehört nach <code>assets/protected/</code></span>
+      </div>
+      <button type="button" class="secondary" id="dl-json">Herunterladen</button>
+    </div>
+
+    <div class="datei">
+      <div>
+        <code id="name-md"></code>
+        <span class="ziel" id="ziel-md"></span>
+      </div>
+      <button type="button" class="secondary" id="dl-md">Herunterladen</button>
+    </div>
+
+    <ol class="schritte">
+      <li>Beide Dateien herunterladen.</li>
+      <li>In die oben genannten Ordner deines Repositorys legen.</li>
+      <li>Auf GitHub hochladen (<em>Add file → Upload files</em>) oder committen und pushen.</li>
+      <li>
+        Den <strong>Klartext</strong> an einem sicheren Ort aufbewahren, etwa im
+        Ordner <code>_protected_src/</code>. Ohne ihn kannst du das Passwort
+        später nicht mehr ändern.
+      </li>
+    </ol>
+  </fieldset>
+
+</div>
+
+<script>
+"use strict";
+
+/* ===========================================================================
+   Krypto-Parameter - identisch zu scripts/protect.py und assets/js/protected.js
+   ======================================================================== */
+var PBKDF2_ITERATIONS = 600000;
+var SALT_BYTES  = 16;   /* 128 Bit */
+var NONCE_BYTES = 12;   /* 96 Bit, der fuer GCM empfohlene Wert */
+var PAYLOAD_VERSION = 1;
+
+/* ===========================================================================
+   Markdown -> HTML
+
+   Bewusst klein gehalten und auf das beschraenkt, was in einem Blogbeitrag
+   vorkommt. Der Text wird zuerst HTML-escaped, damit spitze Klammern im
+   Klartext nicht zu Markup werden; erst danach werden die Markdown-Zeichen
+   ausgewertet.
+   ======================================================================== */
+
+function escapeHtml(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Fett, kursiv, Code und Links innerhalb einer Zeile. */
+function renderInline(text) {
+  return text
+    .replace(/`([^`]+)`/g, "<code>$1</code>")
+    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+    .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
+    /* Nur http(s) und seitenrelative Ziele zulassen - damit kein
+       javascript:-Link in den Beitrag geraet. */
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g,
+             '<a href="$2">$1</a>');
+}
+
+function renderMarkdown(source) {
+  var lines = escapeHtml(source.replace(/\r\n?/g, "\n")).split("\n");
+  var html = [];
+  var i = 0;
+
+  /* Sammelt aufeinanderfolgende Zeilen, solange sie zum Block passen. */
+  function collect(test) {
+    var block = [];
+    while (i < lines.length && test(lines[i])) {
+      block.push(lines[i]);
+      i++;
+    }
+    return block;
+  }
+
+  while (i < lines.length) {
+    var line = lines[i];
+
+    /* Leerzeile */
+    if (!line.trim()) { i++; continue; }
+
+    /* Codeblock mit ``` */
+    if (/^```/.test(line)) {
+      i++;
+      var code = collect(function (l) { return !/^```/.test(l); });
+      i++; /* schliessende ``` ueberspringen */
+      html.push("<pre><code>" + code.join("\n") + "</code></pre>");
+      continue;
+    }
+
+    /* Horizontale Linie */
+    if (/^(---+|\*\*\*+)\s*$/.test(line)) { html.push("<hr>"); i++; continue; }
+
+    /* Ueberschrift */
+    var heading = /^(#{1,6})\s+(.*)$/.exec(line);
+    if (heading) {
+      var level = heading[1].length;
+      html.push("<h" + level + ">" + renderInline(heading[2]) + "</h" + level + ">");
+      i++;
+      continue;
+    }
+
+    /* Zitat.
+       Achtung auf die Reihenfolge: escapeHtml() ist bereits gelaufen, aus
+       "> " ist also "&gt; " geworden. Darauf muss hier geprueft werden. */
+    if (/^&gt;\s?/.test(line)) {
+      var quote = collect(function (l) { return /^&gt;\s?/.test(l); })
+        .map(function (l) { return l.replace(/^&gt;\s?/, ""); });
+      html.push("<blockquote><p>" + renderInline(quote.join(" ")) + "</p></blockquote>");
+      continue;
+    }
+
+    /* Aufzaehlung */
+    if (/^[-*+]\s+/.test(line)) {
+      var bullets = collect(function (l) { return /^[-*+]\s+/.test(l); })
+        .map(function (l) { return "<li>" + renderInline(l.replace(/^[-*+]\s+/, "")) + "</li>"; });
+      html.push("<ul>" + bullets.join("") + "</ul>");
+      continue;
+    }
+
+    /* Nummerierte Liste */
+    if (/^\d+\.\s+/.test(line)) {
+      var items = collect(function (l) { return /^\d+\.\s+/.test(l); })
+        .map(function (l) { return "<li>" + renderInline(l.replace(/^\d+\.\s+/, "")) + "</li>"; });
+      html.push("<ol>" + items.join("") + "</ol>");
+      continue;
+    }
+
+    /* Absatz: alles bis zur naechsten Leerzeile oder zum naechsten Block */
+    var paragraph = collect(function (l) {
+      return l.trim() &&
+             !/^(#{1,6}\s|&gt;\s?|[-*+]\s|\d+\.\s|```|---+\s*$)/.test(l);
+    });
+    html.push("<p>" + renderInline(paragraph.join(" ")) + "</p>");
+  }
+
+  return html.join("\n");
+}
+
+/* ===========================================================================
+   Verschluesseln
+   ======================================================================== */
+
+function toBase64(bytes) {
+  var binary = "";
+  var view = new Uint8Array(bytes);
+  for (var i = 0; i < view.length; i++) {
+    binary += String.fromCharCode(view[i]);
+  }
+  return window.btoa(binary);
+}
+
+async function encrypt(plaintextHtml, password) {
+  var salt  = crypto.getRandomValues(new Uint8Array(SALT_BYTES));
+  var nonce = crypto.getRandomValues(new Uint8Array(NONCE_BYTES));
+
+  var baseKey = await crypto.subtle.importKey(
+    "raw", new TextEncoder().encode(password), { name: "PBKDF2" }, false, ["deriveKey"]
+  );
+
+  var key = await crypto.subtle.deriveKey(
+    { name: "PBKDF2", salt: salt, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    baseKey, { name: "AES-GCM", length: 256 }, false, ["encrypt"]
+  );
+
+  var ciphertext = await crypto.subtle.encrypt(
+    { name: "AES-GCM", iv: nonce }, key, new TextEncoder().encode(plaintextHtml)
+  );
+
+  return {
+    v: PAYLOAD_VERSION,
+    kdf: "PBKDF2-HMAC-SHA256",
+    iterations: PBKDF2_ITERATIONS,
+    cipher: "AES-256-GCM",
+    salt: toBase64(salt),
+    nonce: toBase64(nonce),
+    ciphertext: toBase64(ciphertext)
+  };
+}
+
+/* ===========================================================================
+   Hilfsfunktionen fuer Dateinamen und Huelle
+   ======================================================================== */
+
+/** Macht aus einem Titel einen Dateinamen: "Über Glück!" -> "ueber-glueck" */
+function slugify(title) {
+  return title
+    .toLowerCase()
+    .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue")
+    .replace(/ß/g, "ss")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 60) || "beitrag";
+}
+
+function yamlQuote(value) {
+  return '"' + String(value).replace(/\\/g, "\\\\").replace(/"/g, '\\"') + '"';
+}
+
+/** Baut die oeffentliche Markdown-Huelle - ohne Inhalt, nur Metadaten. */
+function buildWrapper(meta, payloadUrl) {
+  var lines = [
+    "---",
+    "layout: protected",
+    "protected: true",
+    "sitemap: false",
+    "protected_payload: " + yamlQuote(payloadUrl),
+    "title: " + yamlQuote(meta.titel)
+  ];
+  if (meta.datum)  { lines.push("date: " + yamlQuote(meta.datum)); }
+  if (meta.teaser) { lines.push("teaser: " + yamlQuote(meta.teaser)); }
+  lines.push(
+    "---",
+    "",
+    "<!-- Verschluesselter Beitrag. Erzeugt von werkzeug/verschluesseln.html. -->",
+    ""
+  );
+  return lines.join("\n");
+}
+
+/* ===========================================================================
+   Oberflaeche
+   ======================================================================== */
+
+var el = function (id) { return document.getElementById(id); };
+/* NICHT "status" nennen: window.status ist eine eingebaute Eigenschaft vom
+   Typ String, eine globale Variable dieses Namens laesst sich daher nicht
+   mit einem Element belegen - die Zuweisung wird stillschweigend verworfen. */
+var statusEl = el("status");
+var erzeugt = { json: null, md: null };
+
+function setStatus(message, kind) {
+  statusEl.textContent = message;
+  statusEl.className = kind || "";
+}
+
+/** Bietet einen Text als Datei zum Herunterladen an. */
+function download(filename, text, mimeType) {
+  var blob = new Blob([text], { type: mimeType + ";charset=utf-8" });
+  var url = URL.createObjectURL(blob);
+  var link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  /* Den Objekt-URL wieder freigeben, sonst bleibt der Blob im Speicher. */
+  setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+}
+
+/* --- Datei einlesen ---------------------------------------------------- */
+el("datei-laden").addEventListener("click", function () {
+  el("datei-eingabe").click();
+});
+
+el("datei-eingabe").addEventListener("change", function (event) {
+  var file = event.target.files[0];
+  if (!file) { return; }
+  var reader = new FileReader();
+  reader.onload = function () {
+    var text = reader.result;
+
+    /* Falls die Datei bereits Front Matter hat, Titel und Datum uebernehmen
+       und den Block aus dem Inhalt entfernen. */
+    var match = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(text);
+    if (match) {
+      var frontMatter = match[1];
+      text = match[2];
+      var titel  = /^title:\s*(.+)$/m.exec(frontMatter);
+      var datum  = /^date:\s*(\d{4}-\d{2}-\d{2})/m.exec(frontMatter);
+      var teaser = /^teaser:\s*(.+)$/m.exec(frontMatter);
+      if (titel)  { el("titel").value  = titel[1].trim().replace(/^["']|["']$/g, ""); }
+      if (datum)  { el("datum").value  = datum[1]; }
+      if (teaser) { el("teaser").value = teaser[1].trim().replace(/^["']|["']$/g, ""); }
+    }
+
+    el("inhalt").value = text.trim();
+    setStatus("Datei „" + file.name + "“ geladen.", "ok");
+  };
+  reader.readAsText(file, "utf-8");
+});
+
+/* --- Verschluesseln ---------------------------------------------------- */
+el("formular").addEventListener("submit", async function (event) {
+  event.preventDefault();
+
+  var meta = {
+    titel:  el("titel").value.trim(),
+    datum:  el("datum").value,
+    teaser: el("teaser").value.trim()
+  };
+  var inhalt   = el("inhalt").value;
+  var passwort = el("passwort").value;
+
+  if (passwort !== el("passwort2").value) {
+    setStatus("Die Passwörter stimmen nicht überein.", "error");
+    return;
+  }
+  if (!inhalt.trim()) {
+    setStatus("Der Beitrag hat keinen Text.", "error");
+    return;
+  }
+
+  el("los").disabled = true;
+  setStatus("Verschlüsselung läuft …", "busy");
+
+  /* Kurz dem Browser Zeit geben, die Meldung zu zeichnen - die
+     Schlüsselableitung blockiert danach ein bis zwei Sekunden. */
+  await new Promise(function (resolve) { setTimeout(resolve, 50); });
+
+  try {
+    var payload = await encrypt(renderMarkdown(inhalt), passwort);
+    var slug = slugify(meta.titel);
+
+    /* Mit Datum wird es ein Blogbeitrag in _posts/, ohne Datum eine
+       Unterseite im Wurzelverzeichnis - genau wie bei protect.py. */
+    var istBeitrag = !!meta.datum;
+    var mdName = istBeitrag ? meta.datum + "-" + slug + ".md" : slug + ".md";
+
+    erzeugt.json = { name: slug + ".json", text: JSON.stringify(payload, null, 2) + "\n" };
+    erzeugt.md   = { name: mdName,
+                     text: buildWrapper(meta, "/jonas_blog/assets/protected/" + slug + ".json") };
+
+    el("name-json").textContent = erzeugt.json.name;
+    el("name-md").textContent   = erzeugt.md.name;
+    el("ziel-md").innerHTML = istBeitrag
+      ? 'gehört nach <code>_posts/</code>'
+      : 'gehört ins <code>Hauptverzeichnis</code> des Repositorys';
+    el("ergebnis").style.display = "block";
+
+    setStatus("Fertig. Der Klartext steckt in keiner der beiden Dateien.", "ok");
+    el("ergebnis").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } catch (error) {
+    setStatus("Fehler beim Verschlüsseln: " + error.message, "error");
+  } finally {
+    el("los").disabled = false;
+  }
+});
+
+el("dl-json").addEventListener("click", function () {
+  download(erzeugt.json.name, erzeugt.json.text, "application/json");
+});
+
+el("dl-md").addEventListener("click", function () {
+  download(erzeugt.md.name, erzeugt.md.text, "text/markdown");
+});
+
+/* --- Frueher Hinweis, falls Web Crypto fehlt --------------------------- */
+if (!window.crypto || !window.crypto.subtle) {
+  setStatus(
+    "Dieser Browser stellt keine Verschlüsselungs-Funktionen bereit. " +
+    "Bitte nutze einen aktuellen Browser (Firefox, Chrome, Edge oder Safari).",
+    "error"
+  );
+  el("los").disabled = true;
+}
+</script>
+</body>
+</html>
