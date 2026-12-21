@@ -12,7 +12,7 @@ Diese Website wird auf GitHub Pages gehostet. GitHub verarbeitet beim Aufruf der
 
 Verantwortlich für die Datenverarbeitung auf dieser Website ist:
 
-[Vorname Nachname]
+Jonas Weiler
 [Straße Hausnummer]
 [PLZ Stadt]
 E-Mail: [Jonasweiler@hotmail.de](mailto:Jonasweiler@hotmail.de)
