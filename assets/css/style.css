@@ -1015,7 +1015,10 @@ hr {
 
 /* Spielform-Karten als Schaltfläche (wenn ein Kalender konfiguriert ist) */
 .chess-format.is-clickable {
-  display: block;
+  /* Spaltenfluss, damit der Aufruf am Fuß der Karte sitzt und bei
+     unterschiedlich langen Beschreibungen auf gleicher Höhe bleibt. */
+  display: flex;
+  flex-direction: column;
   width: 100%;
   font: inherit;
   color: inherit;
@@ -1037,7 +1040,8 @@ hr {
 
 .chess-format-cta {
   display: inline-block;
-  margin-top: 0.9rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--color-accent);
