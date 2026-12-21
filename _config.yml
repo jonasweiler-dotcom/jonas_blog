@@ -54,21 +54,21 @@ chess:
   # E-Mail-Variante an - sie funktioniert also schon jetzt.
   cal_link: "jonasweiler"
 
-  # Die Spielformen, die oberhalb des Kalenders vorgestellt werden.
-  # Lege zu jeder Form im Cal.com-Konto einen passenden Event-Typ an.
+  # Die Spielformen oberhalb des Kalenders. "event" ist der Slug des
+  # zugehoerigen Event-Typs in Cal.com: steht er unter
+  # https://cal.com/jonasweiler/15min, dann gehoert hier "15min" hin.
+  # Ein Klick auf die Karte laedt den Kalender direkt bei diesem Termin.
   formats:
     - piece: "♙"
       title: "Blitzpartie"
-      duration: "ca. 30 Minuten"
-      description: "Fünf Minuten pro Seite, gern mehrere Partien hintereinander. Gut für zwischendurch."
+      duration: "15 Minuten"
+      event: "15min"
+      description: "Fünf Minuten pro Seite, ohne Inkrement. Gut für zwischendurch — und für eine schnelle Revanche."
     - piece: "♘"
       title: "Schnellschach"
-      duration: "ca. 60 Minuten"
-      description: "15 Minuten plus 10 Sekunden Inkrement. Genug Zeit zum Nachdenken, ohne dass der Abend draufgeht."
-    - piece: "♔"
-      title: "Klassische Partie"
-      duration: "ca. 2 Stunden"
-      description: "Lange Bedenkzeit, am liebsten am echten Brett bei einem Kaffee. Mit Analyse hinterher."
+      duration: "30 Minuten"
+      event: "30min"
+      description: "Zehn Minuten pro Seite plus fünf Sekunden Inkrement. Genug Zeit, um einen Plan zu fassen."
 
 # Markdown-Verarbeitung
 markdown: kramdown

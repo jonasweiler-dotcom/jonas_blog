@@ -42,15 +42,32 @@ layout: default
 
 <div class="container container-wide">
 
-  {%- comment -%} Kurzinfo zu den Spielformen {%- endcomment -%}
+  {%- comment -%}
+    Die Spielformen. Ist ein Kalender konfiguriert und traegt das Format einen
+    Event-Slug, wird die Karte zur Schaltflaeche: ein Klick laedt den Kalender
+    direkt bei diesem Termin. Der Klick ist zugleich die Einwilligung in die
+    Verbindung zu Cal.com - genau wie beim allgemeinen Zustimmungs-Dialog.
+  {%- endcomment -%}
   <div class="chess-formats">
     {%- for format in chess.formats %}
-      <div class="chess-format">
+      {%- if chess.cal_link != "" and format.event -%}
+        <button type="button" class="chess-format is-clickable"
+                data-chess-format data-cal-event="{{ format.event }}">
+      {%- else -%}
+        <div class="chess-format">
+      {%- endif %}
         <span class="chess-format-piece" aria-hidden="true">{{ format.piece }}</span>
         <h3>{{ format.title }}</h3>
         <p class="chess-format-duration">{{ format.duration }}</p>
         <p>{{ format.description }}</p>
-      </div>
+        {%- if chess.cal_link != "" and format.event %}
+          <span class="chess-format-cta">Termin wählen <span aria-hidden="true">→</span></span>
+        {%- endif %}
+      {%- if chess.cal_link != "" and format.event -%}
+        </button>
+      {%- else -%}
+        </div>
+      {%- endif -%}
     {%- endfor %}
   </div>
 
@@ -60,6 +77,13 @@ layout: default
   <section class="chess-booking" aria-labelledby="buchung">
 
     <h2 id="buchung" class="chess-booking-title">Termin aussuchen</h2>
+
+    <p class="chess-booking-note">
+      Lust auf eine lange Partie mit klassischer Bedenkzeit, am liebsten am
+      echten Brett? Das sprengt jeden Kalenderblock —
+      <a href="mailto:{{ site.email }}?subject={{ 'Schachpartie – lange Bedenkzeit' | uri_escape }}">schreib
+      mir dafür einfach</a>, dann finden wir einen Nachmittag.
+    </p>
 
     {%- if chess.cal_link and chess.cal_link != "" -%}
 

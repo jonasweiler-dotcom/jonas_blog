@@ -23,8 +23,17 @@
    * noetig ist (eigene Skripte, Formulare, Pop-ups fuer die Bestaetigung),
    * aber nicht mehr - insbesondere kein Zugriff auf diese Seite.
    */
-  function loadCalendar(container) {
+  function loadCalendar(container, eventSlug) {
     var source = container.getAttribute("data-cal-src");
+
+    /* Wurde eine Spielform angeklickt, haengen wir deren Event-Slug an den
+       Basispfad: aus "cal.com/jonasweiler?theme=light" wird
+       "cal.com/jonasweiler/15min?theme=light". */
+    if (eventSlug) {
+      var parts = source.split("?");
+      source = parts[0].replace(/\/+$/, "") + "/" + eventSlug +
+               (parts[1] ? "?" + parts[1] : "");
+    }
     var title = container.getAttribute("data-cal-title") || "Terminbuchung";
     var consent = container.querySelector("[data-chess-consent]");
 
@@ -83,6 +92,18 @@
         loadCalendar(container);
       });
     }
+
+    /* Die Spielform-Karten: laden den Kalender direkt beim passenden Termin
+       und holen den Buchungsbereich ins Bild. */
+    var cards = document.querySelectorAll("[data-chess-format]");
+    Array.prototype.forEach.call(cards, function (card) {
+      card.addEventListener("click", function () {
+        if (!container.querySelector("iframe")) {
+          loadCalendar(container, card.getAttribute("data-cal-event"));
+        }
+        container.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+    });
 
     /* Wurde in dieser Sitzung schon zugestimmt, direkt laden. */
     var alreadyConsented = false;

@@ -153,8 +153,8 @@ eingetragen ist, zeigt sie eine E-Mail-Variante mit vorbereitetem Betreff.
 1. Konto anlegen auf [cal.com](https://cal.com) (kostenlos, Open Source).
 2. Google Calendar verbinden — Cal.com gleicht dann deine Verfügbarkeit ab
    und bietet nur Zeiten an, in denen du tatsächlich frei bist.
-3. Event-Typen anlegen, passend zu den drei Karten auf der Seite:
-   Blitzpartie (30 min), Schnellschach (60 min), Klassische Partie (120 min).
+3. Event-Typen anlegen. Aktuell sind zwei eingerichtet und mit der Seite
+   verknüpft: `15min` (Blitzpartie) und `30min` (Schnellschach).
 4. Den Link eintragen in `_config.yml`:
 
 ```yaml
@@ -168,9 +168,31 @@ deinen Benutzernamen: `jonas`.
 
 ### Spielformen anpassen
 
-Die drei Karten über dem Kalender stehen ebenfalls in `_config.yml` unter
-`chess.formats`. Du kannst Texte ändern, Karten löschen oder weitere
-hinzufügen — das Layout passt sich an.
+Die Karten über dem Kalender stehen in `_config.yml` unter `chess.formats`:
+
+```yaml
+    - piece: "♙"
+      title: "Blitzpartie"
+      duration: "15 Minuten"
+      event: "15min"
+      description: "Fünf Minuten pro Seite, ohne Inkrement."
+```
+
+`event` ist der Slug des Event-Typs in Cal.com — steht er unter
+`https://cal.com/jonasweiler/15min`, gehört hier `15min` hin. Ein Klick auf
+die Karte lädt dann den Kalender direkt bei diesem Termin; dieser Klick ist
+zugleich die Einwilligung in die Verbindung zu Cal.com.
+
+Legst du in Cal.com einen weiteren Event-Typ an, etwa für eine klassische
+Partie, ergänze hier einfach einen Block mit dem passenden `event`-Slug. Ohne
+`event` bleibt die Karte reine Information und ist nicht klickbar.
+
+Texte ändern, Karten löschen oder hinzufügen geht jederzeit — das Layout
+passt sich an.
+
+**Sprache und Zeitzone** richten sich nach dem Browser deiner Besucher: Ein
+deutscher Browser bekommt den Kalender auf Deutsch und in `Europe/Berlin`
+angezeigt, ohne dass du etwas einstellen musst.
 
 ### Zwei-Klick-Lösung
 
