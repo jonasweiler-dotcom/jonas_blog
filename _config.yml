@@ -62,6 +62,15 @@ chess:
   # E-Mail-Variante an - sie funktioniert also schon jetzt.
   cal_link: "jonasweiler"
 
+  # Wann ueberhaupt gespielt wird. Dieser Text steht als Hinweis ueber dem
+  # Kalender und in der E-Mail-Vorlage.
+  #
+  # ACHTUNG: Das ist nur der Hinweis. Welche Zeiten tatsaechlich buchbar
+  # sind, entscheidet allein deine Verfuegbarkeit in Cal.com - diese Zeile
+  # haelt niemanden davon ab, 7 Uhr morgens zu buchen. Stelle die Zeiten
+  # dort ein und halte beides gleich. Leer lassen blendet den Hinweis aus.
+  zeiten: "zwischen 12 und 21 Uhr"
+
   # Die Spielformen oberhalb des Kalenders. "event" ist der Slug des
   # zugehoerigen Event-Typs in Cal.com: steht er unter
   # https://cal.com/jonasweiler/15min, dann gehoert hier "15min" hin.
