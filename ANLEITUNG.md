@@ -65,6 +65,28 @@ deinen Rechner nicht.
 praktisch zum Vorschreiben, aber eine Stolperfalle, wenn er sofort sichtbar
 sein soll.
 
+### Bestehende Beiträge nachträglich schützen
+
+Mehrere Dateien auf einmal gehen auch: Im Werkzeug auf **Aus Datei laden …**
+klicken und alle gewünschten `.md`-Dateien aus `_posts/` zusammen auswählen.
+Sie landen dann in einem Stapel und werden mit **einem** Passwort
+verschlüsselt. Titel, Datum und Slug übernimmt das Werkzeug aus Dateiname und
+Front Matter, die Adressen der Beiträge bleiben also unverändert.
+
+Danach legst du die erzeugten `.md`-Dateien über die alten in `_posts/` —
+sie heißen genauso. Die alten Klartext-Dateien verschwinden damit.
+
+**Was dabei öffentlich bleibt:** Der Titel. Steht im Titel schon etwas
+Privates („Was ein altes Buch über meinen Großvater erzählt hat"), dann
+ändere ihn im Werkzeug auf etwas Neutraleres, bevor du verschlüsselst.
+
+**Und was sich nicht mehr ändern lässt:** Beiträge, die bereits öffentlich
+waren, stehen weiterhin im Klartext in der Git-Historie dieses Repositorys —
+unter den alten Commit-URLs abrufbar. Wer sie entfernen will, muss die
+Historie neu schreiben und force-pushen. Unabhängig davon können
+Suchmaschinen und das Internet Archive den Text längst gespeichert haben;
+das lässt sich nicht zurückholen.
+
 ### Alternativer Weg: das Python-Skript
 
 Nur falls du Python ohnehin nutzt. Es erzeugt die gleichen Dateien.
