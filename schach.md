@@ -1,16 +1,18 @@
 ---
 layout: chess
 title: Schach spielen
-subtitle: Eine Partie gegen mich — am Brett oder online
+subtitle: Zwei Stühle, ein Brett, keine Ausreden
 permalink: /schach/
 ---
 
-Ich spiele gern Schach, und noch lieber spiele ich gegen Menschen statt gegen
-eine Engine. Falls du Lust auf eine Partie hast: Such dir einfach einen Termin
-aus, der dir passt. Du brauchst keine Wertungszahl und keine Eröffnungstheorie
-— Anfängerinnen und Anfänger sind ausdrücklich willkommen.
+Schach ist das einzige Spiel, bei dem beide Seiten alles sehen können und
+trotzdem einer verliert. Kein Würfel, kein verdecktes Blatt, kein Pech — nur
+zweiunddreißig Figuren und die Frage, wer weiter denkt.
 
-Wie es abläuft: Du wählst unten einen freien Termin, trägst deinen Namen und
-deine E-Mail-Adresse ein, und wir bekommen beide eine Bestätigung mit allen
-Details. Wenn du online spielen möchtest, schicke ich dir vorher einen Link zur
-Partie.
+Am Bildschirm ist eine Partie ein Fenster unter vielen. Am Brett ist sie das
+Einzige, was gerade passiert: Du siehst, wie lange dein Gegenüber auf ein Feld
+schaut, du hörst, wann die Uhr gedrückt wird, und du merkst sofort, wenn jemand
+etwas gesehen hat.
+
+Du brauchst keine Wertungszahl und keine Eröffnungstheorie. Du brauchst eine
+halbe Stunde Zeit und die Bereitschaft zu verlieren.
