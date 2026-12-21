@@ -273,3 +273,65 @@ E-Mail, Entzug von Zugängen —, führt der Weg über ein anderes Hosting.
 Variante: serverseitige Authentifizierung, für bis zu 50 Nutzer kostenlos, mit
 Einmal-PIN per E-Mail oder Google-Login. Dafür brauchst du eine eigene Domain
 bei Cloudflare; das Repository kann dann auch privat werden.
+
+---
+
+## Die Seiten zu Bachelor- und Masterarbeit
+
+Beide Seiten liegen als normale Markdown-Dateien im Hauptverzeichnis:
+
+- `bachelorarbeit.md` → erreichbar unter `/bachelorarbeit/`
+- `masterarbeit.md` → erreichbar unter `/masterarbeit/`
+
+Sie sind **nicht** passwortgeschützt und stehen in der Navigation (Kopf und
+Fuß), eingetragen in `_config.yml`.
+
+### Die Eckdaten im Kopf ändern
+
+Oben in jeder Datei steht ein Block zwischen zwei `---`-Zeilen. Die Felder
+`abschluss`, `hochschule`, `betreuung`, `abgabe` und `fachgebiet` landen
+automatisch im Kasten unter der Überschrift. Lässt du ein Feld weg, verschwindet
+die Zeile einfach.
+
+### Einen Fachkasten einbauen
+
+Die aufklappbaren Abschnitte für Formeln sehen so aus:
+
+```html
+<details class="detail">
+<summary>Beschriftung des Knopfs</summary>
+<div class="detail-body" markdown="1">
+
+Hier normaler Text. Das `markdown="1"` ist wichtig, sonst bleibt
+Markdown in diesem Kasten unübersetzt.
+
+</div>
+</details>
+```
+
+Eine zentrierte Formel setzt du mit `<div class="formula">…</div>`.
+
+### Die Diagramme
+
+Die acht Abbildungen liegen als SVG in `_includes/svg/` und werden mit
+`{% include svg/name.svg %}` eingebunden. Sie sind **nicht von Hand gezeichnet**,
+sondern werden gerechnet — die Voronoi-Zellen, der Delaunay-Graph, der Irrweg
+und die Kurven stammen aus `scripts/make_diagrams.py`.
+
+Wenn du ein Diagramm ändern willst, änderst du also das Skript und lässt es
+neu laufen:
+
+```bash
+pip install -r scripts/requirements.txt
+python3 scripts/make_diagrams.py
+```
+
+Es überschreibt die Dateien in `_includes/svg/` direkt. Ohne Python geht hier
+nichts — anders als beim Verschlüsseln gibt es dafür kein Browser-Werkzeug.
+Solange du die Diagramme nicht anfassen willst, brauchst du das aber auch nicht:
+Die fertigen SVG-Dateien liegen im Repo.
+
+Die Farben stehen **nicht** in den SVG-Dateien, sondern in `assets/css/style.css`
+(Abschnitt „Abschlussarbeiten"). Die Formen tragen nur Klassennamen wie
+`d-point` oder `d-curve`. Wenn du also das Farbschema des Blogs änderst, ändern
+sich die Diagramme automatisch mit.

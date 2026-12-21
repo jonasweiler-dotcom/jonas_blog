@@ -1,0 +1,325 @@
+<svg class="diagram" viewBox="0 0 780 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-konstruktion">
+  <title>Drei Schritte: zuerst zufaellige Punkte, dann die Voronoi-Zellen um jeden Punkt, schliesslich der Delaunay-Graph, der Punkte mit benachbarten Zellen verbindet.</title>
+  <rect class="d-frame" x="25" y="28" width="220" height="220" rx="10"/>
+  <clipPath id="clip0"><rect x="25" y="28" width="220" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#clip0)">
+    <circle class="d-point" cx="41.2" cy="197" r="3.4"/>
+    <circle class="d-point" cx="93.5" cy="115.2" r="3.4"/>
+    <circle class="d-point" cx="157.7" cy="180.6" r="3.4"/>
+    <circle class="d-point" cx="29.2" cy="178.4" r="3.4"/>
+    <circle class="d-point" cx="243.4" cy="70.7" r="3.4"/>
+    <circle class="d-point" cx="196.1" cy="202.6" r="3.4"/>
+    <circle class="d-point" cx="56.8" cy="59" r="3.4"/>
+    <circle class="d-point" cx="28.3" cy="123.4" r="3.4"/>
+    <circle class="d-point" cx="176.4" cy="89.1" r="3.4"/>
+    <circle class="d-point" cx="159.6" cy="213.2" r="3.4"/>
+    <circle class="d-point" cx="185.8" cy="121" r="3.4"/>
+    <circle class="d-point" cx="232.9" cy="166.8" r="3.4"/>
+    <circle class="d-point" cx="108.9" cy="70.2" r="3.4"/>
+    <circle class="d-point" cx="217.2" cy="222.4" r="3.4"/>
+    <circle class="d-point" cx="89.5" cy="103.7" r="3.4"/>
+    <circle class="d-point" cx="204" cy="77.2" r="3.4"/>
+    <circle class="d-point" cx="130.8" cy="40.3" r="3.4"/>
+    <circle class="d-point" cx="108.9" cy="110.9" r="3.4"/>
+    <circle class="d-point" cx="128.4" cy="217.9" r="3.4"/>
+    <circle class="d-point" cx="77.5" cy="79.2" r="3.4"/>
+    <circle class="d-point" cx="192.8" cy="201.4" r="3.4"/>
+    <circle class="d-point" cx="203.2" cy="102.4" r="3.4"/>
+    <circle class="d-point" cx="236.6" cy="33.3" r="3.4"/>
+    <circle class="d-point" cx="154.1" cy="79.8" r="3.4"/>
+    <circle class="d-point" cx="207.7" cy="41.4" r="3.4"/>
+    <circle class="d-point" cx="177" cy="167.8" r="3.4"/>
+  </g>
+  <text class="d-caption-strong" x="135" y="276" text-anchor="middle">1 — Punkte</text>
+  <rect class="d-frame" x="285" y="28" width="220" height="220" rx="10"/>
+  <clipPath id="clip1"><rect x="285" y="28" width="220" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#clip1)">
+    <line class="d-voronoi" x1="228.7" y1="50" x2="307" y2="-28.9"/>
+    <line class="d-voronoi" x1="483" y1="310.3" x2="565.3" y2="226"/>
+    <line class="d-voronoi" x1="483" y1="310.3" x2="439.8" y2="271.5"/>
+    <line class="d-voronoi" x1="307" y1="288.4" x2="329.8" y2="270.2"/>
+    <line class="d-voronoi" x1="329.8" y1="270.2" x2="411.4" y2="264.6"/>
+    <line class="d-voronoi" x1="439.8" y1="271.5" x2="411.4" y2="264.6"/>
+    <line class="d-voronoi" x1="329.8" y1="270.2" x2="353.2" y2="172.6"/>
+    <line class="d-voronoi" x1="353.2" y1="172.6" x2="364.3" y2="168.8"/>
+    <line class="d-voronoi" x1="411.4" y1="264.6" x2="401.3" y2="197.9"/>
+    <line class="d-voronoi" x1="364.3" y1="168.8" x2="401.3" y2="197.9"/>
+    <line class="d-voronoi" x1="483" y1="-55.4" x2="463.7" y2="-27.9"/>
+    <line class="d-voronoi" x1="483" y1="-55.4" x2="573.1" y2="38.7"/>
+    <line class="d-voronoi" x1="463.7" y1="-27.9" x2="487" y2="54.3"/>
+    <line class="d-voronoi" x1="573.1" y1="38.7" x2="487" y2="54.3"/>
+    <line class="d-voronoi" x1="307" y1="-28.9" x2="340.8" y2="-1.6"/>
+    <line class="d-voronoi" x1="340.8" y1="-1.6" x2="429.8" y2="3.1"/>
+    <line class="d-voronoi" x1="429.8" y1="3.1" x2="463.7" y2="-27.9"/>
+    <line class="d-voronoi" x1="591.3" y1="50" x2="573.1" y2="38.7"/>
+    <line class="d-voronoi" x1="340.8" y1="-1.6" x2="349.6" y2="33.2"/>
+    <line class="d-voronoi" x1="349.6" y1="33.2" x2="393.6" y2="65.3"/>
+    <line class="d-voronoi" x1="429.8" y1="3.1" x2="429.2" y2="44.2"/>
+    <line class="d-voronoi" x1="429.2" y1="44.2" x2="393.6" y2="65.3"/>
+    <line class="d-voronoi" x1="346.1" y1="49.6" x2="356.2" y2="85.2"/>
+    <line class="d-voronoi" x1="346.1" y1="49.6" x2="349.6" y2="33.2"/>
+    <line class="d-voronoi" x1="365.4" y1="90.5" x2="356.2" y2="85.2"/>
+    <line class="d-voronoi" x1="365.4" y1="90.5" x2="388.2" y2="90.6"/>
+    <line class="d-voronoi" x1="388.2" y1="90.6" x2="393.6" y2="65.3"/>
+    <line class="d-voronoi" x1="307" y1="288.4" x2="226.8" y2="232.1"/>
+    <line class="d-voronoi" x1="215" y1="226" x2="226.8" y2="232.1"/>
+    <line class="d-voronoi" x1="353.2" y1="172.6" x2="335.7" y2="161.4"/>
+    <line class="d-voronoi" x1="226.8" y1="232.1" x2="335.7" y2="161.4"/>
+    <line class="d-voronoi" x1="565.3" y1="226" x2="554.8" y2="214.3"/>
+    <line class="d-voronoi" x1="591.3" y1="50" x2="520.4" y2="121.2"/>
+    <line class="d-voronoi" x1="554.8" y1="214.3" x2="520.4" y2="121.2"/>
+    <line class="d-voronoi" x1="239.5" y1="63.3" x2="258" y2="151.4"/>
+    <line class="d-voronoi" x1="239.5" y1="63.3" x2="304.7" y2="92.2"/>
+    <line class="d-voronoi" x1="258" y1="151.4" x2="324.8" y2="150.3"/>
+    <line class="d-voronoi" x1="304.7" y1="92.2" x2="316.1" y2="104.8"/>
+    <line class="d-voronoi" x1="316.1" y1="104.8" x2="321" y2="120.1"/>
+    <line class="d-voronoi" x1="321" y1="120.1" x2="324.8" y2="150.3"/>
+    <line class="d-voronoi" x1="228.7" y1="50" x2="239.5" y2="63.3"/>
+    <line class="d-voronoi" x1="215" y1="226" x2="258" y2="151.4"/>
+    <line class="d-voronoi" x1="346.1" y1="49.6" x2="304.7" y2="92.2"/>
+    <line class="d-voronoi" x1="335.7" y1="161.4" x2="324.8" y2="150.3"/>
+    <line class="d-voronoi" x1="356.2" y1="85.2" x2="316.1" y2="104.8"/>
+    <line class="d-voronoi" x1="359.4" y1="106.7" x2="321" y2="120.1"/>
+    <line class="d-voronoi" x1="359.4" y1="106.7" x2="365.4" y2="90.5"/>
+    <line class="d-voronoi" x1="374.1" y1="159.2" x2="364.3" y2="168.8"/>
+    <line class="d-voronoi" x1="359.4" y1="106.7" x2="374.1" y2="159.2"/>
+    <line class="d-voronoi" x1="487" y1="54.3" x2="481.5" y2="60.9"/>
+    <line class="d-voronoi" x1="429.2" y1="44.2" x2="437.3" y2="55.5"/>
+    <line class="d-voronoi" x1="481.5" y1="60.9" x2="438.7" y2="56.4"/>
+    <line class="d-voronoi" x1="437.3" y1="55.5" x2="438.7" y2="56.4"/>
+    <line class="d-voronoi" x1="520.4" y1="121.2" x2="509.8" y2="120"/>
+    <line class="d-voronoi" x1="481.5" y1="60.9" x2="486.4" y2="90.5"/>
+    <line class="d-voronoi" x1="509.8" y1="120" x2="486.4" y2="90.5"/>
+    <line class="d-voronoi" x1="438.7" y1="56.4" x2="453" y2="89.5"/>
+    <line class="d-voronoi" x1="486.4" y1="90.5" x2="453" y2="89.5"/>
+    <line class="d-voronoi" x1="439.8" y1="271.5" x2="445.7" y2="234.9"/>
+    <line class="d-voronoi" x1="554.8" y1="214.3" x2="483.8" y2="194.3"/>
+    <line class="d-voronoi" x1="483.8" y1="194.3" x2="445.7" y2="234.9"/>
+    <line class="d-voronoi" x1="401.3" y1="197.9" x2="432.3" y2="196.1"/>
+    <line class="d-voronoi" x1="432.3" y1="196.1" x2="444.3" y2="230.2"/>
+    <line class="d-voronoi" x1="445.7" y1="234.9" x2="444.3" y2="230.2"/>
+    <line class="d-voronoi" x1="509.8" y1="120" x2="478.6" y2="134.4"/>
+    <line class="d-voronoi" x1="453" y1="89.5" x2="445.9" y2="103.6"/>
+    <line class="d-voronoi" x1="445.9" y1="103.6" x2="478.6" y2="134.4"/>
+    <line class="d-voronoi" x1="437.3" y1="55.5" x2="413.3" y2="113.2"/>
+    <line class="d-voronoi" x1="445.9" y1="103.6" x2="413.3" y2="113.2"/>
+    <line class="d-voronoi" x1="388.2" y1="90.6" x2="407.1" y2="117.9"/>
+    <line class="d-voronoi" x1="407.1" y1="117.9" x2="413.3" y2="113.2"/>
+    <line class="d-voronoi" x1="403.6" y1="138.5" x2="436.8" y2="188.4"/>
+    <line class="d-voronoi" x1="403.6" y1="138.5" x2="404.5" y2="137.5"/>
+    <line class="d-voronoi" x1="404.5" y1="137.5" x2="464.7" y2="148.8"/>
+    <line class="d-voronoi" x1="464.7" y1="148.8" x2="465.1" y2="175"/>
+    <line class="d-voronoi" x1="436.8" y1="188.4" x2="464" y2="175.7"/>
+    <line class="d-voronoi" x1="465.1" y1="175" x2="464" y2="175.7"/>
+    <line class="d-voronoi" x1="374.1" y1="159.2" x2="403.6" y2="138.5"/>
+    <line class="d-voronoi" x1="432.3" y1="196.1" x2="436.8" y2="188.4"/>
+    <line class="d-voronoi" x1="407.1" y1="117.9" x2="404.5" y2="137.5"/>
+    <line class="d-voronoi" x1="478.6" y1="134.4" x2="464.7" y2="148.8"/>
+    <line class="d-voronoi" x1="483.8" y1="194.3" x2="465.1" y2="175"/>
+    <line class="d-voronoi" x1="444.3" y1="230.2" x2="464" y2="175.7"/>
+    <circle class="d-point" cx="301.2" cy="197" r="3.4"/>
+    <circle class="d-point" cx="353.5" cy="115.2" r="3.4"/>
+    <circle class="d-point" cx="417.7" cy="180.6" r="3.4"/>
+    <circle class="d-point" cx="289.2" cy="178.4" r="3.4"/>
+    <circle class="d-point" cx="503.4" cy="70.7" r="3.4"/>
+    <circle class="d-point" cx="456.1" cy="202.6" r="3.4"/>
+    <circle class="d-point" cx="316.8" cy="59" r="3.4"/>
+    <circle class="d-point" cx="288.3" cy="123.4" r="3.4"/>
+    <circle class="d-point" cx="436.4" cy="89.1" r="3.4"/>
+    <circle class="d-point" cx="419.6" cy="213.2" r="3.4"/>
+    <circle class="d-point" cx="445.8" cy="121" r="3.4"/>
+    <circle class="d-point" cx="492.9" cy="166.8" r="3.4"/>
+    <circle class="d-point" cx="368.9" cy="70.2" r="3.4"/>
+    <circle class="d-point" cx="477.2" cy="222.4" r="3.4"/>
+    <circle class="d-point" cx="349.5" cy="103.7" r="3.4"/>
+    <circle class="d-point" cx="464" cy="77.2" r="3.4"/>
+    <circle class="d-point" cx="390.8" cy="40.3" r="3.4"/>
+    <circle class="d-point" cx="368.9" cy="110.9" r="3.4"/>
+    <circle class="d-point" cx="388.4" cy="217.9" r="3.4"/>
+    <circle class="d-point" cx="337.5" cy="79.2" r="3.4"/>
+    <circle class="d-point" cx="452.8" cy="201.4" r="3.4"/>
+    <circle class="d-point" cx="463.2" cy="102.4" r="3.4"/>
+    <circle class="d-point" cx="496.6" cy="33.3" r="3.4"/>
+    <circle class="d-point" cx="414.1" cy="79.8" r="3.4"/>
+    <circle class="d-point" cx="467.7" cy="41.4" r="3.4"/>
+    <circle class="d-point" cx="437" cy="167.8" r="3.4"/>
+  </g>
+  <text class="d-caption-strong" x="395" y="276" text-anchor="middle">2 — Voronoi-Zellen</text>
+  <rect class="d-frame" x="545" y="28" width="220" height="220" rx="10"/>
+  <clipPath id="clip2"><rect x="545" y="28" width="220" height="220" rx="10"/></clipPath>
+  <g clip-path="url(#clip2)">
+    <line class="d-voronoi" x1="488.7" y1="50" x2="567" y2="-28.9"/>
+    <line class="d-voronoi" x1="743" y1="310.3" x2="825.3" y2="226"/>
+    <line class="d-voronoi" x1="743" y1="310.3" x2="699.8" y2="271.5"/>
+    <line class="d-voronoi" x1="567" y1="288.4" x2="589.8" y2="270.2"/>
+    <line class="d-voronoi" x1="589.8" y1="270.2" x2="671.4" y2="264.6"/>
+    <line class="d-voronoi" x1="699.8" y1="271.5" x2="671.4" y2="264.6"/>
+    <line class="d-voronoi" x1="589.8" y1="270.2" x2="613.2" y2="172.6"/>
+    <line class="d-voronoi" x1="613.2" y1="172.6" x2="624.3" y2="168.8"/>
+    <line class="d-voronoi" x1="671.4" y1="264.6" x2="661.3" y2="197.9"/>
+    <line class="d-voronoi" x1="624.3" y1="168.8" x2="661.3" y2="197.9"/>
+    <line class="d-voronoi" x1="743" y1="-55.4" x2="723.7" y2="-27.9"/>
+    <line class="d-voronoi" x1="743" y1="-55.4" x2="833.1" y2="38.7"/>
+    <line class="d-voronoi" x1="723.7" y1="-27.9" x2="747" y2="54.3"/>
+    <line class="d-voronoi" x1="833.1" y1="38.7" x2="747" y2="54.3"/>
+    <line class="d-voronoi" x1="567" y1="-28.9" x2="600.8" y2="-1.6"/>
+    <line class="d-voronoi" x1="600.8" y1="-1.6" x2="689.8" y2="3.1"/>
+    <line class="d-voronoi" x1="689.8" y1="3.1" x2="723.7" y2="-27.9"/>
+    <line class="d-voronoi" x1="851.3" y1="50" x2="833.1" y2="38.7"/>
+    <line class="d-voronoi" x1="600.8" y1="-1.6" x2="609.6" y2="33.2"/>
+    <line class="d-voronoi" x1="609.6" y1="33.2" x2="653.6" y2="65.3"/>
+    <line class="d-voronoi" x1="689.8" y1="3.1" x2="689.2" y2="44.2"/>
+    <line class="d-voronoi" x1="689.2" y1="44.2" x2="653.6" y2="65.3"/>
+    <line class="d-voronoi" x1="606.1" y1="49.6" x2="616.2" y2="85.2"/>
+    <line class="d-voronoi" x1="606.1" y1="49.6" x2="609.6" y2="33.2"/>
+    <line class="d-voronoi" x1="625.4" y1="90.5" x2="616.2" y2="85.2"/>
+    <line class="d-voronoi" x1="625.4" y1="90.5" x2="648.2" y2="90.6"/>
+    <line class="d-voronoi" x1="648.2" y1="90.6" x2="653.6" y2="65.3"/>
+    <line class="d-voronoi" x1="567" y1="288.4" x2="486.8" y2="232.1"/>
+    <line class="d-voronoi" x1="475" y1="226" x2="486.8" y2="232.1"/>
+    <line class="d-voronoi" x1="613.2" y1="172.6" x2="595.7" y2="161.4"/>
+    <line class="d-voronoi" x1="486.8" y1="232.1" x2="595.7" y2="161.4"/>
+    <line class="d-voronoi" x1="825.3" y1="226" x2="814.8" y2="214.3"/>
+    <line class="d-voronoi" x1="851.3" y1="50" x2="780.4" y2="121.2"/>
+    <line class="d-voronoi" x1="814.8" y1="214.3" x2="780.4" y2="121.2"/>
+    <line class="d-voronoi" x1="499.5" y1="63.3" x2="518" y2="151.4"/>
+    <line class="d-voronoi" x1="499.5" y1="63.3" x2="564.7" y2="92.2"/>
+    <line class="d-voronoi" x1="518" y1="151.4" x2="584.8" y2="150.3"/>
+    <line class="d-voronoi" x1="564.7" y1="92.2" x2="576.1" y2="104.8"/>
+    <line class="d-voronoi" x1="576.1" y1="104.8" x2="581" y2="120.1"/>
+    <line class="d-voronoi" x1="581" y1="120.1" x2="584.8" y2="150.3"/>
+    <line class="d-voronoi" x1="488.7" y1="50" x2="499.5" y2="63.3"/>
+    <line class="d-voronoi" x1="475" y1="226" x2="518" y2="151.4"/>
+    <line class="d-voronoi" x1="606.1" y1="49.6" x2="564.7" y2="92.2"/>
+    <line class="d-voronoi" x1="595.7" y1="161.4" x2="584.8" y2="150.3"/>
+    <line class="d-voronoi" x1="616.2" y1="85.2" x2="576.1" y2="104.8"/>
+    <line class="d-voronoi" x1="619.4" y1="106.7" x2="581" y2="120.1"/>
+    <line class="d-voronoi" x1="619.4" y1="106.7" x2="625.4" y2="90.5"/>
+    <line class="d-voronoi" x1="634.1" y1="159.2" x2="624.3" y2="168.8"/>
+    <line class="d-voronoi" x1="619.4" y1="106.7" x2="634.1" y2="159.2"/>
+    <line class="d-voronoi" x1="747" y1="54.3" x2="741.5" y2="60.9"/>
+    <line class="d-voronoi" x1="689.2" y1="44.2" x2="697.3" y2="55.5"/>
+    <line class="d-voronoi" x1="741.5" y1="60.9" x2="698.7" y2="56.4"/>
+    <line class="d-voronoi" x1="697.3" y1="55.5" x2="698.7" y2="56.4"/>
+    <line class="d-voronoi" x1="780.4" y1="121.2" x2="769.8" y2="120"/>
+    <line class="d-voronoi" x1="741.5" y1="60.9" x2="746.4" y2="90.5"/>
+    <line class="d-voronoi" x1="769.8" y1="120" x2="746.4" y2="90.5"/>
+    <line class="d-voronoi" x1="698.7" y1="56.4" x2="713" y2="89.5"/>
+    <line class="d-voronoi" x1="746.4" y1="90.5" x2="713" y2="89.5"/>
+    <line class="d-voronoi" x1="699.8" y1="271.5" x2="705.7" y2="234.9"/>
+    <line class="d-voronoi" x1="814.8" y1="214.3" x2="743.8" y2="194.3"/>
+    <line class="d-voronoi" x1="743.8" y1="194.3" x2="705.7" y2="234.9"/>
+    <line class="d-voronoi" x1="661.3" y1="197.9" x2="692.3" y2="196.1"/>
+    <line class="d-voronoi" x1="692.3" y1="196.1" x2="704.3" y2="230.2"/>
+    <line class="d-voronoi" x1="705.7" y1="234.9" x2="704.3" y2="230.2"/>
+    <line class="d-voronoi" x1="769.8" y1="120" x2="738.6" y2="134.4"/>
+    <line class="d-voronoi" x1="713" y1="89.5" x2="705.9" y2="103.6"/>
+    <line class="d-voronoi" x1="705.9" y1="103.6" x2="738.6" y2="134.4"/>
+    <line class="d-voronoi" x1="697.3" y1="55.5" x2="673.3" y2="113.2"/>
+    <line class="d-voronoi" x1="705.9" y1="103.6" x2="673.3" y2="113.2"/>
+    <line class="d-voronoi" x1="648.2" y1="90.6" x2="667.1" y2="117.9"/>
+    <line class="d-voronoi" x1="667.1" y1="117.9" x2="673.3" y2="113.2"/>
+    <line class="d-voronoi" x1="663.6" y1="138.5" x2="696.8" y2="188.4"/>
+    <line class="d-voronoi" x1="663.6" y1="138.5" x2="664.5" y2="137.5"/>
+    <line class="d-voronoi" x1="664.5" y1="137.5" x2="724.7" y2="148.8"/>
+    <line class="d-voronoi" x1="724.7" y1="148.8" x2="725.1" y2="175"/>
+    <line class="d-voronoi" x1="696.8" y1="188.4" x2="724" y2="175.7"/>
+    <line class="d-voronoi" x1="725.1" y1="175" x2="724" y2="175.7"/>
+    <line class="d-voronoi" x1="634.1" y1="159.2" x2="663.6" y2="138.5"/>
+    <line class="d-voronoi" x1="692.3" y1="196.1" x2="696.8" y2="188.4"/>
+    <line class="d-voronoi" x1="667.1" y1="117.9" x2="664.5" y2="137.5"/>
+    <line class="d-voronoi" x1="738.6" y1="134.4" x2="724.7" y2="148.8"/>
+    <line class="d-voronoi" x1="743.8" y1="194.3" x2="725.1" y2="175"/>
+    <line class="d-voronoi" x1="704.3" y1="230.2" x2="724" y2="175.7"/>
+    <line class="d-delaunay" x1="724" y1="77.2" x2="723.2" y2="102.4"/>
+    <line class="d-delaunay" x1="548.3" y1="123.4" x2="597.5" y2="79.2"/>
+    <line class="d-delaunay" x1="628.9" y1="110.9" x2="674.1" y2="79.8"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="628.9" y2="110.9"/>
+    <line class="d-delaunay" x1="677.7" y1="180.6" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="650.8" y1="40.3" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="609.5" y1="103.7" x2="628.9" y2="110.9"/>
+    <line class="d-delaunay" x1="548.3" y1="123.4" x2="609.5" y2="103.7"/>
+    <line class="d-delaunay" x1="609.5" y1="103.7" x2="597.5" y2="79.2"/>
+    <line class="d-delaunay" x1="716.1" y1="202.6" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="549.2" y2="178.4"/>
+    <line class="d-delaunay" x1="677.7" y1="180.6" x2="712.8" y2="201.4"/>
+    <line class="d-delaunay" x1="716.1" y1="202.6" x2="679.6" y2="213.2"/>
+    <line class="d-delaunay" x1="763.4" y1="70.7" x2="752.9" y2="166.8"/>
+    <line class="d-delaunay" x1="674.1" y1="79.8" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="705.8" y1="121" x2="628.9" y2="110.9"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="609.5" y2="103.7"/>
+    <line class="d-delaunay" x1="752.9" y1="166.8" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="628.9" y1="70.2" x2="628.9" y2="110.9"/>
+    <line class="d-delaunay" x1="716.1" y1="202.6" x2="752.9" y2="166.8"/>
+    <line class="d-delaunay" x1="763.4" y1="70.7" x2="756.6" y2="33.3"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="548.3" y2="123.4"/>
+    <line class="d-delaunay" x1="628.9" y1="110.9" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="561.2" y1="197" x2="648.4" y2="217.9"/>
+    <line class="d-delaunay" x1="650.8" y1="40.3" x2="674.1" y2="79.8"/>
+    <line class="d-delaunay" x1="549.2" y1="178.4" x2="548.3" y2="123.4"/>
+    <line class="d-delaunay" x1="628.9" y1="70.2" x2="597.5" y2="79.2"/>
+    <line class="d-delaunay" x1="716.1" y1="202.6" x2="737.2" y2="222.4"/>
+    <line class="d-delaunay" x1="763.4" y1="70.7" x2="724" y2="77.2"/>
+    <line class="d-delaunay" x1="763.4" y1="70.7" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="696.4" y1="89.1" x2="724" y2="77.2"/>
+    <line class="d-delaunay" x1="696.4" y1="89.1" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="705.8" y1="121" x2="723.2" y2="102.4"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="648.4" y2="217.9"/>
+    <line class="d-delaunay" x1="677.7" y1="180.6" x2="628.9" y2="110.9"/>
+    <line class="d-delaunay" x1="712.8" y1="201.4" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="613.5" y1="115.2" x2="677.7" y2="180.6"/>
+    <line class="d-delaunay" x1="752.9" y1="166.8" x2="737.2" y2="222.4"/>
+    <line class="d-delaunay" x1="705.8" y1="121" x2="674.1" y2="79.8"/>
+    <line class="d-delaunay" x1="576.8" y1="59" x2="597.5" y2="79.2"/>
+    <line class="d-delaunay" x1="628.9" y1="70.2" x2="609.5" y2="103.7"/>
+    <line class="d-delaunay" x1="628.9" y1="70.2" x2="674.1" y2="79.8"/>
+    <line class="d-delaunay" x1="696.4" y1="89.1" x2="705.8" y2="121"/>
+    <line class="d-delaunay" x1="716.1" y1="202.6" x2="712.8" y2="201.4"/>
+    <line class="d-delaunay" x1="679.6" y1="213.2" x2="648.4" y2="217.9"/>
+    <line class="d-delaunay" x1="705.8" y1="121" x2="697" y2="167.8"/>
+    <line class="d-delaunay" x1="576.8" y1="59" x2="628.9" y2="70.2"/>
+    <line class="d-delaunay" x1="724" y1="77.2" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="628.9" y1="70.2" x2="650.8" y2="40.3"/>
+    <line class="d-delaunay" x1="763.4" y1="70.7" x2="723.2" y2="102.4"/>
+    <line class="d-delaunay" x1="696.4" y1="89.1" x2="723.2" y2="102.4"/>
+    <line class="d-delaunay" x1="679.6" y1="213.2" x2="712.8" y2="201.4"/>
+    <line class="d-delaunay" x1="561.2" y1="197" x2="613.5" y2="115.2"/>
+    <line class="d-delaunay" x1="705.8" y1="121" x2="752.9" y2="166.8"/>
+    <line class="d-delaunay" x1="679.6" y1="213.2" x2="737.2" y2="222.4"/>
+    <line class="d-delaunay" x1="696.4" y1="89.1" x2="674.1" y2="79.8"/>
+    <line class="d-delaunay" x1="576.8" y1="59" x2="548.3" y2="123.4"/>
+    <line class="d-delaunay" x1="576.8" y1="59" x2="650.8" y2="40.3"/>
+    <line class="d-delaunay" x1="756.6" y1="33.3" x2="727.7" y2="41.4"/>
+    <line class="d-delaunay" x1="561.2" y1="197" x2="549.2" y2="178.4"/>
+    <line class="d-delaunay" x1="677.7" y1="180.6" x2="679.6" y2="213.2"/>
+    <line class="d-delaunay" x1="752.9" y1="166.8" x2="723.2" y2="102.4"/>
+    <line class="d-delaunay" x1="677.7" y1="180.6" x2="648.4" y2="217.9"/>
+    <circle class="d-point" cx="561.2" cy="197" r="3.4"/>
+    <circle class="d-point" cx="613.5" cy="115.2" r="3.4"/>
+    <circle class="d-point" cx="677.7" cy="180.6" r="3.4"/>
+    <circle class="d-point" cx="549.2" cy="178.4" r="3.4"/>
+    <circle class="d-point" cx="763.4" cy="70.7" r="3.4"/>
+    <circle class="d-point" cx="716.1" cy="202.6" r="3.4"/>
+    <circle class="d-point" cx="576.8" cy="59" r="3.4"/>
+    <circle class="d-point" cx="548.3" cy="123.4" r="3.4"/>
+    <circle class="d-point" cx="696.4" cy="89.1" r="3.4"/>
+    <circle class="d-point" cx="679.6" cy="213.2" r="3.4"/>
+    <circle class="d-point" cx="705.8" cy="121" r="3.4"/>
+    <circle class="d-point" cx="752.9" cy="166.8" r="3.4"/>
+    <circle class="d-point" cx="628.9" cy="70.2" r="3.4"/>
+    <circle class="d-point" cx="737.2" cy="222.4" r="3.4"/>
+    <circle class="d-point" cx="609.5" cy="103.7" r="3.4"/>
+    <circle class="d-point" cx="724" cy="77.2" r="3.4"/>
+    <circle class="d-point" cx="650.8" cy="40.3" r="3.4"/>
+    <circle class="d-point" cx="628.9" cy="110.9" r="3.4"/>
+    <circle class="d-point" cx="648.4" cy="217.9" r="3.4"/>
+    <circle class="d-point" cx="597.5" cy="79.2" r="3.4"/>
+    <circle class="d-point" cx="712.8" cy="201.4" r="3.4"/>
+    <circle class="d-point" cx="723.2" cy="102.4" r="3.4"/>
+    <circle class="d-point" cx="756.6" cy="33.3" r="3.4"/>
+    <circle class="d-point" cx="674.1" cy="79.8" r="3.4"/>
+    <circle class="d-point" cx="727.7" cy="41.4" r="3.4"/>
+    <circle class="d-point" cx="697" cy="167.8" r="3.4"/>
+  </g>
+  <text class="d-caption-strong" x="655" y="276" text-anchor="middle">3 — Delaunay-Graph</text>
+</svg>

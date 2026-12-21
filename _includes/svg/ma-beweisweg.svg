@@ -1,0 +1,30 @@
+<svg class="diagram" viewBox="0 0 780 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-beweisweg">
+  <title>Aufbau des Beweises: aus Momentenbedingungen und Geometrie folgen Sobolev- und Poincare-Ungleichung sowie Energieabschaetzungen; daraus ueber die De-Giorgi-Iteration eine Maximumschranke, daraus die Sublinearitaet des Korrektors, die zusammen mit dem Martingal-Grenzwertsatz den Satz ergibt.</title>
+  <rect class="d-box-step" x="95" y="24" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="46" text-anchor="start">Annahmen</text>
+  <text class="d-caption" x="117" y="64" text-anchor="start">Momente an c und 1/c, stationär-ergodischer Punktprozess</text>
+  <line class="d-arrow-down" x1="330" y1="76" x2="330" y2="90"/>
+  <rect class="d-box-step" x="95" y="92" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="114" text-anchor="start">Geometrie im Griff</text>
+  <text class="d-caption" x="117" y="132" text-anchor="start">Voronoi-Zellen beschränkt, Kugeln regulär</text>
+  <line class="d-arrow-down" x1="330" y1="144" x2="330" y2="158"/>
+  <rect class="d-box-step" x="95" y="160" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="182" text-anchor="start">Sobolev & Poincaré</text>
+  <text class="d-caption" x="117" y="200" text-anchor="start">Norm einer Funktion ≤ ihre Energie</text>
+  <line class="d-arrow-down" x1="330" y1="212" x2="330" y2="226"/>
+  <rect class="d-box-step" x="95" y="228" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="250" text-anchor="start">De-Giorgi-Iteration</text>
+  <text class="d-caption" x="117" y="268" text-anchor="start">Maximumschranke für harmonische Funktionen</text>
+  <line class="d-arrow-down" x1="330" y1="280" x2="330" y2="294"/>
+  <rect class="d-box-step" x="95" y="296" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="318" text-anchor="start">Korrektor ist sublinear</text>
+  <text class="d-caption" x="117" y="336" text-anchor="start">χ(x)/n → 0 — der harte Teil</text>
+  <line class="d-arrow-down" x1="330" y1="348" x2="330" y2="362"/>
+  <rect class="d-box-final" x="95" y="364" width="470" height="52" rx="12"/>
+  <text class="d-box-title" x="117" y="386" text-anchor="start">QFCLT</text>
+  <text class="d-caption" x="117" y="404" text-anchor="start">reskalierter Weg → Brownsche Bewegung</text>
+  <rect class="d-box-side" x="589" y="160" width="155" height="52" rx="12"/>
+  <text class="d-box-title" x="603" y="182" text-anchor="start">Martingal-Satz</text>
+  <text class="d-caption" x="603" y="200" text-anchor="start">Ergodensatz</text>
+  <path class="d-arrow-down" d="M 666 212 L 666 390 L 571 390" fill="none"/>
+</svg>

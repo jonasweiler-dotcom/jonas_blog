@@ -6,3 +6,9 @@ cryptography>=42.0
 
 # Markdown -> HTML, bevor verschluesselt wird
 Markdown>=3.5
+
+# Nur fuer scripts/make_diagrams.py (erzeugt die Diagramme der beiden
+# Seiten zu Bachelor- und Masterarbeit). Fuer den Passwortschutz nicht
+# noetig.
+numpy>=1.26
+scipy>=1.11

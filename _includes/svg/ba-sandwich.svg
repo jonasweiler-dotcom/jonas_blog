@@ -1,0 +1,14 @@
+<svg class="diagram" viewBox="0 0 760 296" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="t-sandwich">
+  <title>Das Dirichletprinzip liefert eine obere, das Thomsonprinzip eine untere Schranke. Dazwischen liegt die gesuchte Kapazitaet.</title>
+  <rect class="d-box-upper" x="90" y="38" width="580" height="56" rx="12"/>
+  <text class="d-box-title" x="112" y="64" text-anchor="start">Dirichletprinzip</text>
+  <text class="d-caption" x="112" y="83" text-anchor="start">jede Testfunktion liefert eine obere Schranke</text>
+  <rect class="d-box-mid" x="90" y="124" width="580" height="56" rx="12"/>
+  <text class="d-box-title" x="112" y="150" text-anchor="start">Kapazität  CAP(A, B)</text>
+  <text class="d-caption" x="112" y="169" text-anchor="start">die gesuchte Größe</text>
+  <rect class="d-box-lower" x="90" y="210" width="580" height="56" rx="12"/>
+  <text class="d-box-title" x="112" y="236" text-anchor="start">Thomsonprinzip</text>
+  <text class="d-caption" x="112" y="255" text-anchor="start">jeder Einheitsfluss liefert eine untere Schranke</text>
+  <text class="d-rel" x="380" y="116" text-anchor="middle">≥</text>
+  <text class="d-rel" x="380" y="202" text-anchor="middle">≥</text>
+</svg>
