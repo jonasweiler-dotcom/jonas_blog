@@ -543,7 +543,7 @@ hr {
 .entry-content ul, .entry-content ol { padding-left: 1.5em; }
 .entry-content li { margin-bottom: 0.5em; }
 
-.entry-content p:first-of-type::first-letter {
+.entry-content > p:first-of-type::first-letter {
   font-family: var(--font-serif);
   font-size: 3.5em;
   float: left;
@@ -1055,4 +1055,229 @@ hr {
   text-align: center;
   color: var(--color-text-soft);
   font-size: 0.92rem;
+}
+
+/* ==========================================================================
+   Abschlussarbeiten: Seitenkopf, Diagramme, Fachkästen
+   ========================================================================== */
+
+/* --- Kopf der Seite mit den Eckdaten ------------------------------------ */
+
+.thesis-header {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.75rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.thesis-kicker {
+  display: inline-block;
+  margin-bottom: 0.9rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent-soft);
+  color: var(--color-accent-deep);
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.thesis-title { margin: 0 0 0.6rem; line-height: 1.2; }
+
+.thesis-subtitle {
+  margin: 0 0 1.6rem;
+  color: var(--color-text-soft);
+  font-size: 1.12rem;
+  font-style: italic;
+}
+
+.thesis-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 0;
+}
+
+.thesis-facts dt {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.thesis-facts dd {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+/* --- Abbildungen -------------------------------------------------------- */
+
+.figure {
+  margin: 2.5rem 0;
+  padding: 1.25rem 1.25rem 1rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-soft);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.figure svg.diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.figure figcaption {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--color-border-soft);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text-soft);
+}
+
+.figure figcaption b { color: var(--color-text); font-weight: 600; }
+
+/* Formen und Beschriftungen in den Diagrammen.
+   Alles folgt den Theme-Farben, damit die Bilder zur Seite passen. */
+
+.diagram text {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  fill: var(--color-text-soft);
+}
+
+.diagram .d-caption { font-size: 16px; fill: var(--color-text-muted); }
+.diagram .d-caption-strong { font-size: 17px; font-weight: 600; fill: var(--color-text); }
+.diagram .d-caption-accent { font-size: 16px; font-weight: 600; fill: var(--color-accent); }
+.diagram .d-axis { font-size: 16px; font-weight: 600; fill: var(--color-text-soft); }
+.diagram .d-tick-label { font-size: 14.5px; fill: var(--color-text-muted); }
+.diagram .d-box-title { font-size: 18px; font-weight: 600; fill: var(--color-text); }
+.diagram .d-rel { font-size: 30px; font-weight: 600; fill: var(--color-accent); }
+.diagram .d-axis-sym { font-size: 22px; font-style: italic; fill: var(--color-text-soft); }
+.diagram .d-spin-label { font-weight: 600; fill: var(--color-surface); }
+.diagram .d-node-label { font-weight: 600; fill: var(--color-surface); }
+
+.diagram .d-edge { stroke: var(--color-border); stroke-width: 1.6; }
+.diagram .d-edge-gone { stroke: var(--color-border-soft); stroke-width: 1.2; stroke-dasharray: 2 6; opacity: 0.55; }
+.diagram .d-spin-up { fill: var(--color-accent); }
+.diagram .d-spin-down { fill: var(--color-text-soft); }
+
+.diagram .d-curve { fill: none; stroke: var(--color-accent); stroke-width: 2.4; stroke-linejoin: round; }
+.diagram .d-band { fill: var(--color-accent-soft); opacity: 0.75; }
+.diagram .d-guide { stroke: var(--color-text-muted); stroke-width: 1; stroke-dasharray: 3 4; }
+.diagram .d-arrow { stroke: var(--color-accent); stroke-width: 1.6; }
+.diagram .d-tick { fill: var(--color-accent); }
+.diagram .d-node { fill: var(--color-accent-deep); }
+.diagram .d-axis-line { stroke: var(--color-text-muted); stroke-width: 1.4; }
+.diagram .d-grid { stroke: var(--color-text-muted); stroke-width: 1; }
+
+.diagram .d-frame { fill: var(--color-bg); stroke: var(--color-border-soft); stroke-width: 1; }
+.diagram .d-voronoi { stroke: var(--color-gold); stroke-width: 1; opacity: 0.75; }
+.diagram .d-delaunay { stroke: var(--color-text-soft); stroke-width: 1; opacity: 0.5; }
+.diagram .d-point { fill: var(--color-accent); }
+.diagram .d-walk { fill: none; stroke: var(--color-accent-deep); stroke-width: 1.1; stroke-linejoin: round; stroke-linecap: round; opacity: 0.85; }
+.diagram .d-start { fill: var(--color-gold); stroke: var(--color-surface); stroke-width: 1.5; }
+
+.diagram .d-box-upper,
+.diagram .d-box-lower { fill: var(--color-bg-alt); stroke: var(--color-border); stroke-width: 1; }
+.diagram .d-box-mid { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1.4; }
+.diagram .d-box-step { fill: var(--color-bg-alt); stroke: var(--color-border); stroke-width: 1; }
+.diagram .d-box-side { fill: var(--color-bg); stroke: var(--color-border); stroke-width: 1; stroke-dasharray: 4 3; }
+.diagram .d-box-final { fill: var(--color-accent-soft); stroke: var(--color-accent); stroke-width: 1.5; }
+.diagram .d-arrow-down { stroke: var(--color-text-muted); stroke-width: 1.6; fill: none; }
+
+/* --- Fachkasten zum Aufklappen ------------------------------------------ */
+
+.detail {
+  margin: 1.75rem 0;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-bg-alt);
+  overflow: hidden;
+}
+
+.detail > summary {
+  padding: 0.9rem 1.2rem;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-accent-deep);
+  list-style: none;
+  transition: background 0.15s ease;
+}
+
+.detail > summary::-webkit-details-marker { display: none; }
+
+.detail > summary::before {
+  content: "+";
+  display: inline-block;
+  width: 1.2em;
+  font-weight: 700;
+}
+
+.detail[open] > summary::before { content: "\2212"; }
+.detail > summary:hover { background: var(--color-accent-soft); }
+
+.detail-body {
+  padding: 0.25rem 1.4rem 1.1rem;
+  border-top: 1px solid var(--color-border-soft);
+  font-size: 0.95rem;
+}
+
+.detail-body > *:first-child { margin-top: 0.9rem; }
+.detail-body > *:last-child { margin-bottom: 0; }
+
+/* Formeln dürfen auf schmalen Geräten seitlich scrollen,
+   statt das ganze Layout zu sprengen. */
+.formula {
+  margin: 1.1rem 0;
+  padding: 0.3rem 0;
+  overflow-x: auto;
+  font-family: 'Cambria Math', Cambria, Georgia, serif;
+  font-size: 1.05rem;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.formula i { font-style: italic; }
+
+/* --- Hinweis am Fuß der Seite ------------------------------------------- */
+
+.thesis-outro {
+  margin-top: 3rem;
+  padding: 1.4rem 1.6rem;
+  border-left: 3px solid var(--color-accent);
+  background: var(--color-bg-alt);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  font-size: 0.95rem;
+  color: var(--color-text-soft);
+}
+
+.thesis-outro p:last-child { margin-bottom: 0; }
+
+@media (max-width: 640px) {
+  .figure { padding: 0.9rem 0.75rem 0.75rem; }
+  .thesis-facts { grid-template-columns: 1fr 1fr; }
+
+  .figure-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .figure-scroll svg.diagram { min-width: 520px; }
+
+  .figure figcaption::after {
+    content: "Zum Vergr\00f6\00dfern seitlich wischen.";
+    display: block;
+    margin-top: 0.5rem;
+    font-size: 0.78rem;
+    color: var(--color-text-muted);
+  }
 }

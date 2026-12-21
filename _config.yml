@@ -26,6 +26,10 @@ navigation:
     url: /
   - title: Schach
     url: /schach/
+  - title: Bachelorarbeit
+    url: /bachelorarbeit/
+  - title: Masterarbeit
+    url: /masterarbeit/
   - title: Über mich
     url: /ueber-mich/
   - title: Impressum
@@ -34,6 +38,10 @@ navigation:
 footer_navigation:
   - title: Schach spielen
     url: /schach/
+  - title: Bachelorarbeit
+    url: /bachelorarbeit/
+  - title: Masterarbeit
+    url: /masterarbeit/
   - title: Über mich
     url: /ueber-mich/
   - title: Impressum

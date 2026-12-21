@@ -1,0 +1,51 @@
+---
+layout: default
+---
+
+{%- comment -%}
+Layout für die beiden Seiten zu Bachelor- und Masterarbeit.
+
+Der Kopf zieht die Eckdaten aus dem Front Matter der jeweiligen Seite, damit
+beide Seiten gleich aussehen und man die Angaben nicht im Fließtext suchen
+muss. Fehlt ein Feld, entfällt die Zeile einfach.
+{%- endcomment -%}
+
+<div class="container">
+
+  <article class="entry">
+
+    <header class="thesis-header">
+      {% if page.kicker %}<span class="thesis-kicker">{{ page.kicker }}</span>{% endif %}
+
+      <h1 class="entry-title thesis-title">{{ page.title }}</h1>
+
+      {% if page.subtitle %}
+        <p class="thesis-subtitle">{{ page.subtitle }}</p>
+      {% endif %}
+
+      <dl class="thesis-facts">
+        {% if page.abschluss %}
+          <div><dt>Abschluss</dt><dd>{{ page.abschluss }}</dd></div>
+        {% endif %}
+        {% if page.hochschule %}
+          <div><dt>Hochschule</dt><dd>{{ page.hochschule }}</dd></div>
+        {% endif %}
+        {% if page.betreuung %}
+          <div><dt>Betreuung</dt><dd>{{ page.betreuung }}</dd></div>
+        {% endif %}
+        {% if page.abgabe %}
+          <div><dt>Abgabe</dt><dd>{{ page.abgabe }}</dd></div>
+        {% endif %}
+        {% if page.fachgebiet %}
+          <div><dt>Fachgebiet</dt><dd>{{ page.fachgebiet }}</dd></div>
+        {% endif %}
+      </dl>
+    </header>
+
+    <div class="entry-content">
+      {{ content }}
+    </div>
+
+  </article>
+
+</div>
