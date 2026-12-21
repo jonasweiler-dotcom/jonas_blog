@@ -1,0 +1,8 @@
+# Abhaengigkeiten fuer scripts/protect.py
+# Installation:  pip install -r scripts/requirements.txt
+
+# AES-256-GCM (die PBKDF2-Ableitung kommt aus der Standardbibliothek)
+cryptography>=42.0
+
+# Markdown -> HTML, bevor verschluesselt wird
+Markdown>=3.5

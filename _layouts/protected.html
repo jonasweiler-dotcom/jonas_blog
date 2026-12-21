@@ -1,0 +1,96 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout fuer passwortgeschuetzte Seiten.
+
+  Der eigentliche Inhalt steckt NICHT in dieser Datei, sondern verschluesselt
+  in der JSON-Datei, auf die page.protected_payload zeigt. Hier steht nur das
+  Eingabeformular; assets/js/protected.js laedt und entschluesselt den Inhalt.
+
+  Titel und Datum bleiben absichtlich oeffentlich, damit die Seite verlinkbar
+  und auffindbar bleibt. Soll auch der Titel geheim bleiben, setze in der
+  Quelldatei einen neutralen Titel.
+{%- endcomment -%}
+
+<div class="container">
+
+  <article class="entry">
+
+    <header class="entry-header">
+      {%- if page.date %}
+      <div class="post-meta">
+        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
+        <span>·</span>
+        <span>Geschützter Beitrag</span>
+      </div>
+      {%- endif %}
+      <h1 class="entry-title">{{ page.title }}</h1>
+      {%- if page.subtitle %}<p class="site-description">{{ page.subtitle }}</p>{%- endif %}
+    </header>
+
+    {%- comment -%} Das Gate: sichtbar, solange nicht entschluesselt wurde. {%- endcomment -%}
+    <div class="protected-gate" data-protected-gate data-payload="{{ page.protected_payload }}">
+
+      <div class="protected-gate-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+             stroke="currentColor" stroke-width="1.6"
+             stroke-linecap="round" stroke-linejoin="round">
+          <rect x="4" y="10.5" width="16" height="10.5" rx="2.5"></rect>
+          <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"></path>
+          <circle cx="12" cy="15.75" r="1.1" fill="currentColor" stroke="none"></circle>
+        </svg>
+      </div>
+
+      <h2 class="protected-gate-title">Dieser Beitrag ist privat</h2>
+
+      <p class="protected-gate-text">
+        {%- if page.protected_hint -%}
+          {{ page.protected_hint }}
+        {%- else -%}
+          Der Inhalt liegt verschlüsselt auf dem Server und wird erst in deinem
+          Browser lesbar. Wenn du das Passwort von mir bekommen hast, trag es hier ein.
+        {%- endif -%}
+      </p>
+
+      <form class="protected-form" data-protected-form autocomplete="on">
+        <label class="screen-reader-text" for="protected-password">Passwort</label>
+        <input
+          class="protected-input"
+          id="protected-password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          placeholder="Passwort"
+          required
+          data-protected-input>
+        <button class="protected-button" type="submit" data-protected-submit>
+          Öffnen
+        </button>
+      </form>
+
+      <p class="protected-status" role="status" aria-live="polite" data-protected-status></p>
+
+      <p class="protected-gate-note">
+        Du hast kein Passwort? Schreib mir einfach:
+        <a href="mailto:{{ site.email }}">{{ site.email }}</a>
+      </p>
+
+    </div>
+
+    {%- comment -%}
+      Hierhin schreibt protected.js den entschluesselten Inhalt.
+      Bis dahin leer und versteckt - es gibt also nichts, was ein
+      Besucher ohne Passwort im Quelltext finden koennte.
+    {%- endcomment -%}
+    <div class="entry-content" data-protected-content hidden></div>
+
+    <footer class="entry-footer">
+      <p>Geschrieben von {{ site.author }} · <a href="{{ '/' | relative_url }}">← Zurück zur Übersicht</a></p>
+    </footer>
+
+  </article>
+
+</div>
+
+<script src="{{ '/assets/js/protected.js' | relative_url }}" defer></script>

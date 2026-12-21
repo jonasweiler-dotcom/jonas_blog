@@ -24,12 +24,16 @@ paginate: 10
 navigation:
   - title: Beiträge
     url: /
+  - title: Schach
+    url: /schach/
   - title: Über mich
     url: /ueber-mich/
   - title: Impressum
     url: /impressum/
 
 footer_navigation:
+  - title: Schach spielen
+    url: /schach/
   - title: Über mich
     url: /ueber-mich/
   - title: Impressum
@@ -38,6 +42,33 @@ footer_navigation:
     url: /datenschutz/
   - title: RSS
     url: /feed.xml
+
+# ---------------------------------------------------------------------------
+# Schach-Buchungsseite (/schach/)
+# ---------------------------------------------------------------------------
+chess:
+  # Dein Cal.com-Link OHNE "https://cal.com/" davor.
+  # Beispiel: steht dein Kalender unter https://cal.com/jonas/schach,
+  # dann traegst du hier "jonas/schach" ein.
+  # Solange der Wert leer ist, zeigt die Seite statt des Kalenders eine
+  # E-Mail-Variante an - sie funktioniert also schon jetzt.
+  cal_link: ""
+
+  # Die Spielformen, die oberhalb des Kalenders vorgestellt werden.
+  # Lege zu jeder Form im Cal.com-Konto einen passenden Event-Typ an.
+  formats:
+    - piece: "♙"
+      title: "Blitzpartie"
+      duration: "ca. 30 Minuten"
+      description: "Fünf Minuten pro Seite, gern mehrere Partien hintereinander. Gut für zwischendurch."
+    - piece: "♘"
+      title: "Schnellschach"
+      duration: "ca. 60 Minuten"
+      description: "15 Minuten plus 10 Sekunden Inkrement. Genug Zeit zum Nachdenken, ohne dass der Abend draufgeht."
+    - piece: "♔"
+      title: "Klassische Partie"
+      duration: "ca. 2 Stunden"
+      description: "Lange Bedenkzeit, am liebsten am echten Brett bei einem Kaffee. Mit Analyse hinterher."
 
 # Markdown-Verarbeitung
 markdown: kramdown
@@ -56,3 +87,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+  # Das Verschluesselungs-Werkzeug gehoert nicht auf die Website.
+  - scripts
+  # Sicherheitsnetz: die Klartext-Quellen sind bereits per .gitignore vom
+  # Repository ausgeschlossen. Falls doch einmal eine Datei hier liegt, darf
+  # Jekyll sie auf keinen Fall mit veroeffentlichen.
+  - _protected_src

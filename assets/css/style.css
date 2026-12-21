@@ -716,3 +716,288 @@ hr {
 .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
 .sticky { position: relative; }
 .bypostauthor { }
+
+/* ==========================================================================
+   Passwortgeschützte Seiten
+   ========================================================================== */
+
+/* Das Eingabe-Gate, das vor dem verschlüsselten Inhalt steht. */
+.protected-gate {
+  max-width: 520px;
+  margin: 3rem auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.protected-gate-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 1.25rem;
+  color: var(--color-accent);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+.protected-gate-title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.3;
+}
+
+.protected-gate-text {
+  margin: 0 auto 1.75rem;
+  max-width: 38ch;
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+}
+
+.protected-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  justify-content: center;
+}
+
+.protected-input {
+  flex: 1 1 200px;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.protected-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.protected-button,
+.chess-consent-button {
+  padding: 0.7rem 1.5rem;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+  background: var(--color-accent);
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.protected-button:hover,
+.chess-consent-button:hover {
+  background: var(--color-accent-hover);
+  color: #fff;
+}
+
+.protected-button:active,
+.chess-consent-button:active { transform: translateY(1px); }
+
+.protected-button:disabled {
+  background: var(--color-text-muted);
+  cursor: progress;
+}
+
+/* Rückmeldung unter dem Formular. Die Höhe ist reserviert, damit das
+   Layout beim Einblenden einer Meldung nicht springt. */
+.protected-status {
+  min-height: 1.5rem;
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+}
+
+.protected-status.is-error { color: var(--color-accent-deep); }
+.protected-status.is-busy  { color: var(--color-text-muted); }
+
+.protected-gate-note {
+  margin: 1.5rem 0 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--color-border-soft);
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+/* Kennzeichnung geschützter Beiträge in der Übersicht. */
+.protected-badge {
+  display: inline-block;
+  /* .post-card-body ist ein Flex-Container mit Standard-Stretch. Ohne
+     align-self wuerde das Badge ueber die ganze Kartenbreite laufen. */
+  align-self: flex-start;
+  margin-bottom: 0.5rem;
+  padding: 0.2rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-accent-deep);
+  background: var(--color-accent-soft);
+  border-radius: var(--radius-pill);
+}
+
+/* ==========================================================================
+   Schach-Buchungsseite
+   ========================================================================== */
+
+.chess-formats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+  margin: 2.5rem 0;
+}
+
+.chess-format {
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.chess-format:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-md);
+}
+
+.chess-format-piece {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--color-accent-deep);
+}
+
+.chess-format h3 {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+}
+
+.chess-format-duration {
+  margin: 0 0 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-gold);
+}
+
+.chess-format p:last-child {
+  margin: 0;
+  color: var(--color-text-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.chess-booking { margin: 2rem 0 4rem; }
+
+.chess-booking-title {
+  margin: 0 0 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* Der Zustimmungs-Dialog, der vor dem Kalender steht. */
+.chess-consent {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.chess-consent-icon {
+  margin-bottom: 0.75rem;
+  font-size: 2.75rem;
+  line-height: 1;
+  color: var(--color-accent-deep);
+}
+
+.chess-consent h3 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+
+.chess-consent p {
+  margin: 0 auto 1.5rem;
+  max-width: 44ch;
+  color: var(--color-text-soft);
+  font-size: 0.95rem;
+}
+
+.chess-consent-button {
+  display: inline-block;
+  text-decoration: none;
+}
+
+.chess-consent-note {
+  margin: 1.5rem auto 0 !important;
+  color: var(--color-text-muted);
+  font-size: 0.85rem !important;
+}
+
+/* Der eingebettete Kalender. */
+.chess-embed { position: relative; }
+
+.chess-embed.is-loading::after {
+  content: "Kalender wird geladen \2026";
+  display: block;
+  padding: 4rem 1rem;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.chess-iframe {
+  display: block;
+  width: 100%;
+  min-height: 680px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.chess-embed.is-loading .chess-iframe { display: none; }
+
+.chess-direct-link {
+  margin: 1.25rem 0 0;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 600px) {
+  .protected-gate,
+  .chess-consent { padding: 2rem 1.25rem; }
+
+  .protected-form { flex-direction: column; }
+  .protected-input,
+  .protected-button { width: 100%; }
+
+  /* In der Spalten-Anordnung wirkt flex-basis auf die Hoehe. Ohne diese
+     Zeile waere das Eingabefeld 200 px hoch statt so hoch wie sein Inhalt. */
+  .protected-input { flex: 0 0 auto; }
+
+  .chess-iframe { min-height: 580px; }
+}
