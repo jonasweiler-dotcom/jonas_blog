@@ -102,6 +102,10 @@ plugins:
 # Was beim Bauen ignoriert werden soll
 exclude:
   - README.md
+  # Die Anleitung ist interne Dokumentation und keine Seite des Blogs.
+  # Ausserdem stehen darin Liquid-Beispiele wie {% include ... %}, die
+  # Jekyll sonst auszufuehren versucht - und daran scheitert.
+  - ANLEITUNG.md
   - Gemfile
   - Gemfile.lock
   - vendor

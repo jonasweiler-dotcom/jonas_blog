@@ -297,6 +297,7 @@ die Zeile einfach.
 
 Die aufklappbaren Abschnitte für Formeln sehen so aus:
 
+{% raw %}
 ```html
 <details class="detail">
 <summary>Beschriftung des Knopfs</summary>
@@ -308,13 +309,14 @@ Markdown in diesem Kasten unübersetzt.
 </div>
 </details>
 ```
+{% endraw %}
 
 Eine zentrierte Formel setzt du mit `<div class="formula">…</div>`.
 
 ### Die Diagramme
 
 Die acht Abbildungen liegen als SVG in `_includes/svg/` und werden mit
-`{% include svg/name.svg %}` eingebunden. Sie sind **nicht von Hand gezeichnet**,
+`{% raw %}{% include svg/name.svg %}{% endraw %}` eingebunden. Sie sind **nicht von Hand gezeichnet**,
 sondern werden gerechnet — die Voronoi-Zellen, der Delaunay-Graph, der Irrweg
 und die Kurven stammen aus `scripts/make_diagrams.py`.
 

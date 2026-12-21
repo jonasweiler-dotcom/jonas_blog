@@ -86,7 +86,7 @@ ist die deutlich härtere.
 <div class="figure-scroll">
 {% include svg/ma-skalierung.svg %}
 </div>
-<figcaption>Derselbe Weg, dreimal weiter weg betrachtet. Links sieht man noch
+<figcaption>Derselbe Weg in drei Zoomstufen. Links sieht man noch
 jede einzelne Kante, rechts nur noch die Form. Genau das leistet die
 Reskalierung <i>X</i><sup>(<i>n</i>)</sup> = (1/<i>n</i>)·<i>X</i> auf <i>n</i>²-fach
 gedehnter Zeit: Die Geometrie verschwindet, übrig bleibt die Brownsche
