@@ -1012,3 +1012,43 @@ hr {
 
   .chess-iframe { min-height: 580px; }
 }
+
+/* Spielform-Karten als Schaltfläche (wenn ein Kalender konfiguriert ist) */
+.chess-format.is-clickable {
+  display: block;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  /* .chess-format bringt Hintergrund, Rahmen und Schatten bereits mit;
+     hier wird nur das Button-Standardaussehen zurückgesetzt. */
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.chess-format.is-clickable:hover { border-color: var(--color-accent); }
+
+.chess-format.is-clickable:focus-visible {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px var(--color-accent-soft);
+}
+
+.chess-format-cta {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-accent);
+}
+
+.chess-format.is-clickable:hover .chess-format-cta { color: var(--color-accent-hover); }
+
+.chess-booking-note {
+  max-width: 54ch;
+  margin: -0.5rem auto 2rem;
+  text-align: center;
+  color: var(--color-text-soft);
+  font-size: 0.92rem;
+}
