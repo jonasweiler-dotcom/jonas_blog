@@ -1,0 +1,31 @@
+# ---------------------------------------------------------------------------
+# WICHTIG: Dieses Repository ist oeffentlich (GitHub Pages auf dem Free-Plan
+# erlaubt keine privaten Repos). Alles, was hier NICHT ignoriert wird, ist
+# weltweit lesbar - auch der Markdown-Quelltext.
+#
+# Die Klartext-Fassungen der passwortgeschuetzten Seiten liegen deshalb in
+# _protected_src/ und werden NIE committet. Ins Repo wandert nur der
+# verschluesselte Payload unter assets/protected/.
+# ---------------------------------------------------------------------------
+_protected_src/
+
+# Jekyll
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
+Gemfile.lock
+vendor/
+
+# Python (Verschluesselungs-Skript)
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Betriebssystem / Editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

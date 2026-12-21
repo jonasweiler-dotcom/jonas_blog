@@ -1,0 +1,145 @@
+---
+layout: default
+---
+{%- comment -%}
+  Layout fuer die Schach-Buchungsseite.
+
+  Der Buchungskalender wird als iframe von Cal.com eingebunden - aber erst,
+  nachdem die Besucherin oder der Besucher aktiv darauf geklickt hat
+  ("Zwei-Klick-Loesung").
+
+  Warum nicht direkt? Sobald das iframe laedt, uebertraegt der Browser
+  IP-Adresse, User-Agent und Referrer an Cal.com. Das ist eine Uebermittlung
+  personenbezogener Daten an einen Dritten und braucht nach Art. 6 DSGVO eine
+  Rechtsgrundlage. Mit dem vorgeschalteten Klick ist das eine Einwilligung
+  (Art. 6 Abs. 1 lit. a) - ohne ihn muesste man sich auf ein berechtigtes
+  Interesse berufen, was bei einem eingebetteten Fremddienst angreifbar ist.
+
+  Der Fallback-Link darunter funktioniert ohne JavaScript und ohne iframe.
+
+  Konfiguriert wird der Kalender in _config.yml unter dem Schluessel "chess".
+{%- endcomment -%}
+
+{%- assign chess = site.chess -%}
+
+<div class="container">
+
+  <article class="entry">
+
+    <header class="entry-header">
+      <span class="eyebrow">Einladung</span>
+      <h1 class="entry-title">{{ page.title }}</h1>
+      {%- if page.subtitle %}<p class="site-description">{{ page.subtitle }}</p>{%- endif %}
+    </header>
+
+    <div class="entry-content">
+      {{ content }}
+    </div>
+
+  </article>
+
+</div>
+
+<div class="container container-wide">
+
+  {%- comment -%} Kurzinfo zu den Spielformen {%- endcomment -%}
+  <div class="chess-formats">
+    {%- for format in chess.formats %}
+      <div class="chess-format">
+        <span class="chess-format-piece" aria-hidden="true">{{ format.piece }}</span>
+        <h3>{{ format.title }}</h3>
+        <p class="chess-format-duration">{{ format.duration }}</p>
+        <p>{{ format.description }}</p>
+      </div>
+    {%- endfor %}
+  </div>
+
+  <div class="ornament"><span>♟</span></div>
+
+  {%- comment -%} Der eigentliche Buchungsbereich {%- endcomment -%}
+  <section class="chess-booking" aria-labelledby="buchung">
+
+    <h2 id="buchung" class="chess-booking-title">Termin aussuchen</h2>
+
+    {%- if chess.cal_link and chess.cal_link != "" -%}
+
+      {%- comment -%}
+        data-cal-src wird erst beim Klick in ein echtes iframe umgewandelt.
+        Im ausgelieferten HTML steht nur eine URL als Text - es wird nichts
+        von Cal.com geladen, solange niemand zustimmt.
+      {%- endcomment -%}
+      <div
+        class="chess-embed"
+        data-chess-embed
+        data-cal-src="https://cal.com/{{ chess.cal_link }}?theme=light&hideEventTypeDetails=false"
+        data-cal-title="Terminbuchung für eine Schachpartie">
+
+        <div class="chess-consent" data-chess-consent>
+          <div class="chess-consent-icon" aria-hidden="true">♞</div>
+          <h3>Buchungskalender von Cal.com</h3>
+          <p>
+            Der Kalender wird von <strong>Cal.com</strong> bereitgestellt. Wenn du ihn
+            lädst, erfährt Cal.com deine IP-Adresse und setzt gegebenenfalls Cookies.
+            Deshalb frage ich vorher.
+          </p>
+          <button class="chess-consent-button" type="button" data-chess-consent-button>
+            Kalender laden
+          </button>
+          <p class="chess-consent-note">
+            Lieber ohne Kalender?
+            <a href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}">
+              Schreib mir einfach eine E-Mail.
+            </a>
+            Mehr dazu in der <a href="{{ '/datenschutz/' | relative_url }}">Datenschutzerklärung</a>.
+          </p>
+        </div>
+
+        {%- comment -%}
+          Ohne JavaScript gibt es keinen Button, der etwas laden koennte -
+          dann bekommt man den direkten Link.
+        {%- endcomment -%}
+        <noscript>
+          <p class="chess-consent-note">
+            JavaScript ist deaktiviert. Du kannst den Kalender direkt öffnen:
+            <a href="https://cal.com/{{ chess.cal_link }}" rel="noopener">
+              cal.com/{{ chess.cal_link }}
+            </a>
+          </p>
+        </noscript>
+      </div>
+
+      <p class="chess-direct-link">
+        Der Kalender lässt sich auch separat öffnen:
+        <a href="https://cal.com/{{ chess.cal_link }}" rel="noopener">
+          cal.com/{{ chess.cal_link }}
+        </a>
+      </p>
+
+    {%- else -%}
+
+      {%- comment -%}
+        Solange in _config.yml kein cal_link eingetragen ist, zeigen wir
+        statt eines kaputten Embeds einen ehrlichen Hinweis plus die
+        E-Mail-Variante. Damit ist die Seite ab sofort benutzbar.
+      {%- endcomment -%}
+      <div class="chess-consent">
+        <div class="chess-consent-icon" aria-hidden="true">♞</div>
+        <h3>Der Online-Kalender ist noch nicht eingerichtet</h3>
+        <p>
+          Bis dahin geht es per E-Mail genauso gut: Schreib mir zwei, drei
+          Terminvorschläge, und ich bestätige dir einen davon.
+        </p>
+        <a
+          class="chess-consent-button"
+          href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}&amp;body={{ 'Hallo Jonas,%0D%0A%0D%0Aich würde gern eine Partie Schach gegen dich spielen.%0D%0A%0D%0AMeine Terminvorschläge:%0D%0A- %0D%0A- %0D%0A- %0D%0A%0D%0ASpielform (Blitz / Schnellschach / klassisch, online oder vor Ort):%0D%0A%0D%0AViele Grüße%0D%0A' }}">
+          Terminanfrage schreiben
+        </a>
+      </div>
+
+    {%- endif -%}
+
+  </section>
+
+</div>
+
+<script src="{{ '/assets/js/chess-booking.js' | relative_url }}" defer></script>

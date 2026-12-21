@@ -23,6 +23,7 @@ layout: default
         </a>
         <div class="post-card-body">
           {% if forloop.first %}<span class="featured-badge">Aktueller Beitrag</span>{% endif %}
+          {% if post.protected %}<span class="protected-badge" title="Dieser Beitrag ist passwortgeschützt">&#128274; Privat</span>{% endif %}
           <div class="post-meta">
             <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
             {% if post.categories.size > 0 %}
@@ -33,9 +34,18 @@ layout: default
           </div>
           <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
           <div class="excerpt">
-            {{ post.excerpt | strip_html | truncate: 220 }}
+            {% comment %}
+              Geschuetzte Beitraege haben keinen Auszug - ihr Inhalt liegt
+              verschluesselt vor und soll hier auch nicht angedeutet werden.
+              Stattdessen erklaeren wir kurz, was den Leser erwartet.
+            {% endcomment %}
+            {% if post.protected %}
+              {{ post.teaser | default: "Dieser Beitrag ist nur mit Passwort lesbar. Wenn du es von mir hast, kommst du mit einem Klick hinein." }}
+            {% else %}
+              {{ post.excerpt | strip_html | truncate: 220 }}
+            {% endif %}
           </div>
-          <a class="read-more" href="{{ post.url | relative_url }}">Weiterlesen</a>
+          <a class="read-more" href="{{ post.url | relative_url }}">{% if post.protected %}Mit Passwort öffnen{% else %}Weiterlesen{% endif %}</a>
         </div>
       </article>
     {% endfor %}
