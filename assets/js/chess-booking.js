@@ -32,7 +32,10 @@
     frame.src = source;
     frame.title = title;
     frame.className = "chess-iframe";
-    frame.loading = "lazy";
+    /* KEIN loading="lazy": ein Element, das waehrend des Ladens ausgeblendet
+       ist, wird vom Lazy-Loading nie geladen - das load-Ereignis bliebe aus
+       und der Kalender damit fuer immer unsichtbar. Hier wird ohnehin erst
+       nach dem Klick geladen, ein Aufschub waere also sinnlos. */
     frame.setAttribute(
       "sandbox",
       "allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
@@ -43,10 +46,18 @@
 
     /* Platzhalter anzeigen, bis das iframe geladen ist. */
     container.classList.add("is-loading");
-    frame.addEventListener("load", function () {
+
+    function markLoaded() {
       container.classList.remove("is-loading");
       container.classList.add("is-loaded");
-    });
+    }
+    frame.addEventListener("load", markLoaded);
+
+    /* Sicherheitsnetz: Bleibt das load-Ereignis aus - etwa weil Cal.com
+       langsam antwortet oder der Browser es bei einem sandboxed iframe
+       unterdrueckt -, zeigen wir den Kalender nach acht Sekunden trotzdem.
+       Lieber ein noch ladender Kalender als ein dauerhaft leerer Kasten. */
+    window.setTimeout(markLoaded, 8000);
 
     if (consent) {
       consent.remove();
