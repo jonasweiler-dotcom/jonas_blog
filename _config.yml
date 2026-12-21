@@ -87,7 +87,9 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
-  # Das Verschluesselungs-Werkzeug gehoert nicht auf die Website.
+  # Das Python-Werkzeug gehoert nicht auf die Website. Das Browser-Werkzeug
+  # unter werkzeug/ dagegen schon: es laesst sich dann ohne lokalen Klon
+  # benutzen. Es traegt noindex und enthaelt kein Geheimnis.
   - scripts
   # Sicherheitsnetz: die Klartext-Quellen sind bereits per .gitignore vom
   # Repository ausgeschlossen. Falls doch einmal eine Datei hier liegt, darf
