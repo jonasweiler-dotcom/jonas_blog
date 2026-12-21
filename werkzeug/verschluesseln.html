@@ -351,12 +351,31 @@ function renderInline(text) {
     .replace(/(^|[^*])\*([^*]+)\*/g, "$1<em>$2</em>")
     /* Nur http(s) und seitenrelative Ziele zulassen - damit kein
        javascript:-Link in den Beitrag geraet. */
+    /* Bilder vor Links, sonst greift die Link-Regel zuerst. */
+    .replace(/!\[([^\]]*)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g,
+             '<img src="$2" alt="$1">')
     .replace(/\[([^\]]+)\]\((https?:\/\/[^)\s]+|\/[^)\s]*)\)/g,
              '<a href="$2">$1</a>');
 }
 
+/**
+ * Loest Liquid-Ausdruecke auf, bevor verschluesselt wird.
+ *
+ * Jekyll bekommt den Inhalt eines geschuetzten Beitrags nie zu Gesicht: er
+ * liegt verschluesselt vor und wird erst im Browser eingesetzt. Ein Ausdruck
+ * wie {{ '/Assets/bild.png' | relative_url }} bliebe daher woertlich im
+ * src-Attribut stehen und das Bild wuerde nicht geladen.
+ */
+function resolveLiquid(source) {
+  var basis = "/jonas_blog";
+  return source
+    .replace(/\{\{\s*['"]([^'"]+)['"]\s*\|\s*(?:relative_url|absolute_url)\s*\}\}/g,
+             function (treffer, pfad) { return basis + "/" + pfad.replace(/^\/+/, ""); })
+    .replace(/\{\{\s*site\.baseurl\s*\}\}/g, basis);
+}
+
 function renderMarkdown(source) {
-  var lines = escapeHtml(source.replace(/\r\n?/g, "\n")).split("\n");
+  var lines = escapeHtml(resolveLiquid(source).replace(/\r\n?/g, "\n")).split("\n");
   var html = [];
   var i = 0;
 

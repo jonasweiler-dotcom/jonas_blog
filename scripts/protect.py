@@ -88,7 +88,14 @@ POST_FILENAME_RE = re.compile(r"^\d{4}-\d{2}-\d{2}-")
 
 # Front-Matter-Schluessel, die das Skript selbst setzt und daher nicht aus der
 # Quelldatei uebernommen werden duerfen.
-RESERVED_KEYS = {"layout", "protected", "protected_payload"}
+RESERVED_KEYS = {"layout", "protected", "protected_payload", "sitemap"}
+
+# Schluessel, die Inhalt verraten wuerden. Sie werden beim Verschluesseln
+# verworfen, denn sie landen sonst im Klartext in der oeffentlichen Huelle -
+# und damit in der Beitragsuebersicht, im RSS-Feed und in den Meta-Angaben.
+# "excerpt" ist per Definition ein woertlicher Auszug aus dem Beitrag und
+# damit genau das, was nicht nach draussen soll.
+CONTENT_LEAKING_KEYS = {"excerpt", "description", "summary"}
 
 
 @dataclass
@@ -166,6 +173,26 @@ def read_sources() -> list[SourcePage]:
 # Verschluesseln
 # ---------------------------------------------------------------------------
 
+# Liquid-Ausdruecke, die Jekyll sonst beim Bauen aufloesen wuerde.
+LIQUID_URL_RE = re.compile(
+    r"\{\{\s*['\"]([^'\"]+)['\"]\s*\|\s*(?:relative_url|absolute_url)\s*\}\}"
+)
+LIQUID_BASEURL_RE = re.compile(r"\{\{\s*site\.baseurl\s*\}\}")
+
+
+def resolve_liquid(body: str, baseurl: str) -> str:
+    """Loest Liquid-Ausdruecke auf, bevor verschluesselt wird.
+
+    Jekyll bekommt den Inhalt eines geschuetzten Beitrags nie zu Gesicht - er
+    liegt verschluesselt vor und wird erst im Browser eingesetzt. Ein
+    Ausdruck wie {{ '/Assets/bild.png' | relative_url }} bliebe daher woertlich
+    im src-Attribut stehen, und das Bild wuerde nicht geladen. Also ersetzen
+    wir solche Ausdruecke hier durch den fertigen Pfad.
+    """
+    body = LIQUID_URL_RE.sub(lambda m: baseurl + "/" + m.group(1).lstrip("/"), body)
+    return LIQUID_BASEURL_RE.sub(baseurl, body)
+
+
 def render_markdown(body: str) -> str:
     """Rendert Markdown zu HTML.
 
@@ -212,8 +239,37 @@ def encrypt(plaintext_html: str, password: str) -> dict:
 # Schreiben
 # ---------------------------------------------------------------------------
 
+# Werte, die YAML selbst deuten soll und die daher nicht in Anfuehrungszeichen
+# gehoeren: Listen in eckigen Klammern, Zahlen, Wahrheitswerte und Datumsangaben.
+YAML_LIST_RE = re.compile(r"^\[.*\]$", re.DOTALL)
+YAML_NUMBER_RE = re.compile(r"^-?\d+(\.\d+)?$")
+YAML_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}([ T][\d:.]+(\s*[+-]\d{4}|Z)?)?$")
+YAML_BOOL_WORDS = {"true", "false", "null", "~", "yes", "no"}
+
+
+def yaml_value(value: str) -> str:
+    """Bereitet einen Front-Matter-Wert fuer die Ausgabe auf.
+
+    Ein pauschales Einpacken in Anfuehrungszeichen waere falsch: aus der Liste
+    "[Buecher]" wuerde dann die Zeichenkette "[Buecher]", und Jekyll zeigt in
+    der Beitragsuebersicht zwei Kategorien namens "[psychologie," und
+    "wissenschaft]" an. Strukturen, die YAML selbst deuten soll, werden daher
+    unveraendert durchgereicht; alles andere wird zitiert, damit Sonderzeichen
+    wie Doppelpunkte den Block nicht zerlegen.
+    """
+    value = str(value).strip()
+    if (
+        YAML_LIST_RE.match(value)
+        or YAML_NUMBER_RE.match(value)
+        or YAML_DATE_RE.match(value)
+        or value.lower() in YAML_BOOL_WORDS
+    ):
+        return value
+    return '"' + value.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
 def yaml_quote(value: str) -> str:
-    """Setzt einen Wert sicher in doppelte Anfuehrungszeichen."""
+    """Setzt einen Wert immer in doppelte Anfuehrungszeichen (fuer Pfade)."""
     return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"') + '"'
 
 
@@ -236,8 +292,9 @@ def build_wrapper(page: SourcePage, payload_url: str) -> str:
     ]
 
     for key, value in page.front_matter.items():
-        if key not in RESERVED_KEYS:
-            lines.append(f"{key}: {yaml_quote(value)}")
+        if key in RESERVED_KEYS or key in CONTENT_LEAKING_KEYS:
+            continue
+        lines.append(f"{key}: {yaml_value(value)}")
 
     lines += [
         "---",
@@ -259,7 +316,8 @@ def target_path(page: SourcePage) -> Path:
 
 def process(page: SourcePage, password: str, baseurl: str) -> None:
     """Verschluesselt eine Quelle und schreibt Payload plus Huelle."""
-    payload = encrypt(render_markdown(page.body), password)
+    html = render_markdown(resolve_liquid(page.body, baseurl))
+    payload = encrypt(html, password)
 
     PAYLOAD_DIR.mkdir(parents=True, exist_ok=True)
     payload_file = PAYLOAD_DIR / f"{page.slug}.json"
@@ -271,6 +329,10 @@ def process(page: SourcePage, password: str, baseurl: str) -> None:
         build_wrapper(page, f"{baseurl}/assets/protected/{page.slug}.json"),
         encoding="utf-8",
     )
+
+    verworfen = sorted(set(page.front_matter) & CONTENT_LEAKING_KEYS)
+    if verworfen:
+        print(f"      (verworfen, da inhaltsverraetend: {', '.join(verworfen)})")
 
     size_kb = payload_file.stat().st_size / 1024
     print(f"  + {page.path.name}")
