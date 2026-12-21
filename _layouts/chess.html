@@ -80,6 +80,9 @@ layout: default
 
     <p class="chess-booking-note">
       Alle Termine finden am Brett statt. Wo genau, klären wir in der Bestätigung.
+      {%- if chess.zeiten and chess.zeiten != "" %}
+        Gespielt wird {{ chess.zeiten }}.
+      {%- endif %}
     </p>
 
     {%- if chess.cal_link and chess.cal_link != "" -%}
@@ -149,10 +152,13 @@ layout: default
         <p>
           Bis dahin geht es per E-Mail genauso gut: Schreib mir zwei, drei
           Terminvorschläge, und ich bestätige dir einen davon.
+          {%- if chess.zeiten and chess.zeiten != "" %}
+            Gespielt wird {{ chess.zeiten }}.
+          {%- endif %}
         </p>
         <a
           class="chess-consent-button"
-          href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}&amp;body={{ 'Hallo Jonas,%0D%0A%0D%0Aich würde gern eine Partie Schach gegen dich spielen.%0D%0A%0D%0AMeine Terminvorschläge:%0D%0A- %0D%0A- %0D%0A- %0D%0A%0D%0ASpielform (Blitz / Schnellschach / klassisch, online oder vor Ort):%0D%0A%0D%0AViele Grüße%0D%0A' }}">
+          href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}&amp;body={{ 'Hallo Jonas,%0D%0A%0D%0Aich würde gern eine Partie Schach gegen dich spielen.%0D%0A%0D%0AMeine Terminvorschläge:%0D%0A- %0D%0A- %0D%0A- %0D%0A%0D%0ASpielform (Blitzpartie / Schnellschach / Partie ohne Uhr):%0D%0A%0D%0AViele Grüße%0D%0A' }}">
           Terminanfrage schreiben
         </a>
       </div>
