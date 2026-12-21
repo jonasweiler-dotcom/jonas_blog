@@ -52,7 +52,7 @@ chess:
   # dann traegst du hier "jonas/schach" ein.
   # Solange der Wert leer ist, zeigt die Seite statt des Kalenders eine
   # E-Mail-Variante an - sie funktioniert also schon jetzt.
-  cal_link: ""
+  cal_link: "jonasweiler"
 
   # Die Spielformen, die oberhalb des Kalenders vorgestellt werden.
   # Lege zu jeder Form im Cal.com-Konto einen passenden Event-Typ an.

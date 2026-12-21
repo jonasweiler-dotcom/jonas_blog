@@ -961,7 +961,11 @@ hr {
 
 .chess-embed.is-loading::after {
   content: "Kalender wird geladen \2026";
-  display: block;
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   padding: 4rem 1rem;
   text-align: center;
   color: var(--color-text-muted);
@@ -978,7 +982,14 @@ hr {
   box-shadow: var(--shadow-sm);
 }
 
-.chess-embed.is-loading .chess-iframe { display: none; }
+/* Waehrend des Ladens nur durchsichtig, nicht ausgeblendet: ein iframe mit
+   display:none wuerde vom Browser gar nicht erst geladen. */
+.chess-embed.is-loading .chess-iframe {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.chess-iframe { transition: opacity 0.3s ease; }
 
 .chess-direct-link {
   margin: 1.25rem 0 0;

@@ -13,8 +13,8 @@ Diese Website wird auf GitHub Pages gehostet. GitHub verarbeitet beim Aufruf der
 Verantwortlich für die Datenverarbeitung auf dieser Website ist:
 
 Jonas Weiler
-[Straße Hausnummer]
-[PLZ Stadt]
+Urftstraße 31
+53949 Dahlem
 E-Mail: [Jonasweiler@hotmail.de](mailto:Jonasweiler@hotmail.de)
 
 ## 3. Cookies
