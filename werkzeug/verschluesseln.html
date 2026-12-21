@@ -239,7 +239,20 @@
       </label>
 
       <button type="button" class="secondary" id="datei-laden">Aus Datei laden …</button>
-      <input type="file" id="datei-eingabe" accept=".md,.markdown,.txt" hidden>
+      <span class="hint" style="display:inline; margin-left:0.6rem; font-weight:400;">
+        Mehrere Dateien auswählen verschlüsselt sie alle auf einmal.
+      </span>
+      <input type="file" id="datei-eingabe" accept=".md,.markdown,.txt" multiple hidden>
+    </fieldset>
+
+    <fieldset id="stapel" style="display:none;">
+      <legend>Stapel</legend>
+      <p class="hint" style="margin:0 0 0.75rem; font-weight:400;">
+        Diese Beiträge werden mit demselben Passwort verschlüsselt. Titel und
+        Datum stammen aus dem Front Matter der jeweiligen Datei.
+      </p>
+      <div id="stapel-liste"></div>
+      <button type="button" class="secondary" id="stapel-leeren">Stapel leeren</button>
     </fieldset>
 
     <fieldset>
@@ -274,26 +287,24 @@
   <fieldset id="ergebnis">
     <legend>Fertig</legend>
 
-    <div class="datei">
-      <div>
-        <code id="name-json"></code>
-        <span class="ziel">gehört nach <code>assets/protected/</code></span>
-      </div>
-      <button type="button" class="secondary" id="dl-json">Herunterladen</button>
-    </div>
+    <div id="ergebnis-liste"></div>
 
-    <div class="datei">
-      <div>
-        <code id="name-md"></code>
-        <span class="ziel" id="ziel-md"></span>
-      </div>
-      <button type="button" class="secondary" id="dl-md">Herunterladen</button>
-    </div>
+    <button type="button" class="secondary" id="alle-laden" style="display:none;">
+      Alle Dateien herunterladen
+    </button>
 
     <ol class="schritte">
-      <li>Beide Dateien herunterladen.</li>
+      <li>Alle Dateien herunterladen.</li>
       <li>In die oben genannten Ordner deines Repositorys legen.</li>
-      <li>Auf GitHub hochladen (<em>Add file → Upload files</em>) oder committen und pushen.</li>
+      <li>
+        Auf GitHub hochladen (<em>Add file → Upload files</em>) oder committen
+        und pushen.
+      </li>
+      <li>
+        Verschlüsselst du bestehende Beiträge, dann <strong>lösche danach die
+        alten Klartext-Dateien</strong> aus <code>_posts/</code> — sonst liegt
+        der Beitrag doppelt im Repository, einmal offen und einmal verschlüsselt.
+      </li>
       <li>
         Den <strong>Klartext</strong> an einem sicheren Ort aufbewahren, etwa im
         Ordner <code>_protected_src/</code>. Ohne ihn kannst du das Passwort
@@ -539,51 +550,231 @@ el("datei-laden").addEventListener("click", function () {
   el("datei-eingabe").click();
 });
 
-el("datei-eingabe").addEventListener("change", function (event) {
-  var file = event.target.files[0];
-  if (!file) { return; }
-  var reader = new FileReader();
-  reader.onload = function () {
-    var text = reader.result;
+/**
+ * Zerlegt eine Markdown-Datei in Metadaten und Inhalt.
+ * Der Dateiname dient als Rueckfalloption fuer Datum und Titel, weil
+ * Jekyll-Beitraege ihn nach dem Muster JJJJ-MM-TT-titel.md benennen.
+ */
+function parseDatei(name, text) {
+  var meta = { titel: "", datum: "", teaser: "" };
 
-    /* Falls die Datei bereits Front Matter hat, Titel und Datum uebernehmen
-       und den Block aus dem Inhalt entfernen. */
-    var match = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(text);
-    if (match) {
-      var frontMatter = match[1];
-      text = match[2];
-      var titel  = /^title:\s*(.+)$/m.exec(frontMatter);
-      var datum  = /^date:\s*(\d{4}-\d{2}-\d{2})/m.exec(frontMatter);
-      var teaser = /^teaser:\s*(.+)$/m.exec(frontMatter);
-      if (titel)  { el("titel").value  = titel[1].trim().replace(/^["']|["']$/g, ""); }
-      if (datum)  { el("datum").value  = datum[1]; }
-      if (teaser) { el("teaser").value = teaser[1].trim().replace(/^["']|["']$/g, ""); }
+  var match = /^---\s*\n([\s\S]*?)\n---\s*\n?([\s\S]*)$/.exec(text);
+  if (match) {
+    var fm = match[1];
+    text = match[2];
+    var entnimm = function (schluessel) {
+      var treffer = new RegExp("^" + schluessel + ":\\s*(.+)$", "m").exec(fm);
+      return treffer ? treffer[1].trim().replace(/^["']|["']$/g, "") : "";
+    };
+    meta.titel  = entnimm("title");
+    meta.teaser = entnimm("teaser");
+    var datum = /^date:\s*(\d{4}-\d{2}-\d{2})/m.exec(fm);
+    if (datum) { meta.datum = datum[1]; }
+  }
+
+  /* Aus "2026-04-15-altes-buch.md" Datum und Slug ableiten.
+
+     Der Slug aus dem Dateinamen ist wichtig: Jekyll bildet die Adresse eines
+     Beitrags daraus. Wird eine bestehende Datei verschluesselt, muss ihr
+     Slug erhalten bleiben, sonst aendert sich die Adresse und alle Links auf
+     den Beitrag laufen ins Leere. Nur bei einem neuen Beitrag ohne
+     Dateinamen wird der Slug aus dem Titel gebildet. */
+  var ausName = /^(\d{4}-\d{2}-\d{2})-(.+)\.(md|markdown|txt)$/i.exec(name);
+  if (ausName) {
+    if (!meta.datum) { meta.datum = ausName[1]; }
+    meta.slug = ausName[2];
+    if (!meta.titel) { meta.titel = ausName[2].replace(/-/g, " "); }
+  } else {
+    meta.slug = name.replace(/\.(md|markdown|txt)$/i, "");
+    if (!meta.titel) { meta.titel = meta.slug; }
+  }
+
+  meta.inhalt = text.trim();
+  return meta;
+}
+
+/** Liest eine Datei als Text ein. */
+function leseDatei(file) {
+  return new Promise(function (resolve, reject) {
+    var reader = new FileReader();
+    reader.onload  = function () { resolve(reader.result); };
+    reader.onerror = function () { reject(new Error("„" + file.name + "“ ließ sich nicht lesen.")); };
+    reader.readAsText(file, "utf-8");
+  });
+}
+
+/* Der Stapel: leer bedeutet Einzelbetrieb mit den Formularfeldern. */
+var stapel = [];
+
+function zeigeStapel() {
+  var box = el("stapel-liste");
+  box.innerHTML = "";
+
+  stapel.forEach(function (eintrag, index) {
+    var zeile = document.createElement("div");
+    zeile.className = "datei";
+
+    var links = document.createElement("div");
+    links.innerHTML = "<code>" + escapeHtml(eintrag.titel) + "</code>" +
+      '<span class="ziel">' +
+      (eintrag.datum ? "Beitrag vom " + escapeHtml(eintrag.datum) : "Seite ohne Datum") +
+      " · " + escapeHtml(eintrag.quelle) + "</span>";
+
+    var weg = document.createElement("button");
+    weg.type = "button";
+    weg.className = "secondary";
+    weg.textContent = "Entfernen";
+    weg.addEventListener("click", function () {
+      stapel.splice(index, 1);
+      zeigeStapel();
+    });
+
+    zeile.appendChild(links);
+    zeile.appendChild(weg);
+    box.appendChild(zeile);
+  });
+
+  el("stapel").style.display = stapel.length ? "block" : "none";
+
+  /* Im Stapelbetrieb sind die Einzelfelder nicht mehr maßgeblich. */
+  var imStapel = stapel.length > 0;
+  el("titel").required  = !imStapel;
+  el("inhalt").required = !imStapel;
+  el("los").textContent = imStapel
+    ? "Alle " + stapel.length + " verschlüsseln"
+    : "Verschlüsseln";
+}
+
+el("stapel-leeren").addEventListener("click", function () {
+  stapel = [];
+  zeigeStapel();
+  setStatus("Stapel geleert.", "");
+});
+
+el("datei-eingabe").addEventListener("change", async function (event) {
+  var dateien = Array.prototype.slice.call(event.target.files);
+  if (!dateien.length) { return; }
+
+  try {
+    if (dateien.length === 1) {
+      /* Eine Datei: direkt in die Formularfelder, wie bisher. */
+      var meta = parseDatei(dateien[0].name, await leseDatei(dateien[0]));
+      el("titel").value  = meta.titel;
+      el("datum").value  = meta.datum;
+      el("teaser").value = meta.teaser;
+      el("inhalt").value = meta.inhalt;
+      stapel = [];
+      zeigeStapel();
+      setStatus("Datei „" + dateien[0].name + "“ geladen.", "ok");
+    } else {
+      /* Mehrere Dateien: in den Stapel, Formularfelder bleiben ungenutzt. */
+      for (var i = 0; i < dateien.length; i++) {
+        var eintrag = parseDatei(dateien[i].name, await leseDatei(dateien[i]));
+        eintrag.quelle = dateien[i].name;
+        stapel.push(eintrag);
+      }
+      zeigeStapel();
+      setStatus(stapel.length + " Beiträge geladen. Jetzt ein Passwort setzen.", "ok");
     }
+  } catch (fehler) {
+    setStatus(fehler.message, "error");
+  }
 
-    el("inhalt").value = text.trim();
-    setStatus("Datei „" + file.name + "“ geladen.", "ok");
-  };
-  reader.readAsText(file, "utf-8");
+  /* Zuruecksetzen, damit dieselbe Datei erneut gewaehlt werden kann. */
+  event.target.value = "";
 });
 
 /* --- Verschluesseln ---------------------------------------------------- */
+/**
+ * Verschluesselt einen Beitrag und liefert die beiden fertigen Dateien.
+ * Wird sowohl im Einzel- als auch im Stapelbetrieb benutzt.
+ */
+async function verarbeite(meta, passwort) {
+  var payload = await encrypt(renderMarkdown(meta.inhalt), passwort);
+  /* Vorhandenen Slug beibehalten, damit die Adresse des Beitrags gleich
+     bleibt; nur fuer neue Beitraege einen aus dem Titel bilden. */
+  var slug = meta.slug || slugify(meta.titel);
+
+  /* Mit Datum wird es ein Blogbeitrag in _posts/, ohne Datum eine
+     Unterseite im Wurzelverzeichnis - genau wie bei protect.py. */
+  var istBeitrag = !!meta.datum;
+
+  return {
+    istBeitrag: istBeitrag,
+    json: { name: slug + ".json", text: JSON.stringify(payload, null, 2) + "\n",
+            typ: "application/json" },
+    md:   { name: (istBeitrag ? meta.datum + "-" + slug : slug) + ".md",
+            text: buildWrapper(meta, "/jonas_blog/assets/protected/" + slug + ".json"),
+            typ: "text/markdown" }
+  };
+}
+
+/** Baut die Ergebnisliste auf. */
+function zeigeErgebnis(ergebnisse) {
+  var box = el("ergebnis-liste");
+  box.innerHTML = "";
+
+  ergebnisse.forEach(function (e) {
+    [[e.json, "assets/protected/"],
+     [e.md, e.istBeitrag ? "_posts/" : "Hauptverzeichnis"]].forEach(function (paar) {
+      var datei = paar[0], ziel = paar[1];
+
+      var zeile = document.createElement("div");
+      zeile.className = "datei";
+
+      var links = document.createElement("div");
+      links.innerHTML = "<code>" + escapeHtml(datei.name) + "</code>" +
+        '<span class="ziel">gehört nach <code>' + escapeHtml(ziel) + "</code></span>";
+
+      var knopf = document.createElement("button");
+      knopf.type = "button";
+      knopf.className = "secondary";
+      knopf.textContent = "Herunterladen";
+      knopf.addEventListener("click", function () {
+        download(datei.name, datei.text, datei.typ);
+      });
+
+      zeile.appendChild(links);
+      zeile.appendChild(knopf);
+      box.appendChild(zeile);
+    });
+  });
+
+  /* Bei mehreren Beitraegen lohnt ein Knopf, der alles nacheinander laedt. */
+  el("alle-laden").style.display = ergebnisse.length > 1 ? "inline-block" : "none";
+  el("alle-laden").onclick = function () {
+    var alle = [];
+    ergebnisse.forEach(function (e) { alle.push(e.json, e.md); });
+    /* Nacheinander mit kleinem Abstand: viele Browser unterdruecken sonst
+       alle Downloads bis auf den ersten. */
+    alle.forEach(function (datei, i) {
+      setTimeout(function () { download(datei.name, datei.text, datei.typ); }, i * 400);
+    });
+  };
+
+  el("ergebnis").style.display = "block";
+}
+
 el("formular").addEventListener("submit", async function (event) {
   event.preventDefault();
 
-  var meta = {
-    titel:  el("titel").value.trim(),
-    datum:  el("datum").value,
-    teaser: el("teaser").value.trim()
-  };
-  var inhalt   = el("inhalt").value;
   var passwort = el("passwort").value;
-
   if (passwort !== el("passwort2").value) {
     setStatus("Die Passwörter stimmen nicht überein.", "error");
     return;
   }
-  if (!inhalt.trim()) {
-    setStatus("Der Beitrag hat keinen Text.", "error");
+
+  /* Was soll verschluesselt werden: der Stapel oder das Formular? */
+  var aufgaben = stapel.length ? stapel.slice() : [{
+    titel:  el("titel").value.trim(),
+    datum:  el("datum").value,
+    teaser: el("teaser").value.trim(),
+    inhalt: el("inhalt").value
+  }];
+
+  var leer = aufgaben.filter(function (a) { return !a.inhalt.trim(); });
+  if (leer.length) {
+    setStatus("Ohne Text lässt sich nichts verschlüsseln.", "error");
     return;
   }
 
@@ -591,44 +782,32 @@ el("formular").addEventListener("submit", async function (event) {
   setStatus("Verschlüsselung läuft …", "busy");
 
   /* Kurz dem Browser Zeit geben, die Meldung zu zeichnen - die
-     Schlüsselableitung blockiert danach ein bis zwei Sekunden. */
+     Schlüsselableitung blockiert danach je Beitrag ein bis zwei Sekunden. */
   await new Promise(function (resolve) { setTimeout(resolve, 50); });
 
   try {
-    var payload = await encrypt(renderMarkdown(inhalt), passwort);
-    var slug = slugify(meta.titel);
+    var ergebnisse = [];
+    for (var i = 0; i < aufgaben.length; i++) {
+      if (aufgaben.length > 1) {
+        setStatus("Verschlüssele " + (i + 1) + " von " + aufgaben.length + " …", "busy");
+        await new Promise(function (resolve) { setTimeout(resolve, 20); });
+      }
+      ergebnisse.push(await verarbeite(aufgaben[i], passwort));
+    }
 
-    /* Mit Datum wird es ein Blogbeitrag in _posts/, ohne Datum eine
-       Unterseite im Wurzelverzeichnis - genau wie bei protect.py. */
-    var istBeitrag = !!meta.datum;
-    var mdName = istBeitrag ? meta.datum + "-" + slug + ".md" : slug + ".md";
-
-    erzeugt.json = { name: slug + ".json", text: JSON.stringify(payload, null, 2) + "\n" };
-    erzeugt.md   = { name: mdName,
-                     text: buildWrapper(meta, "/jonas_blog/assets/protected/" + slug + ".json") };
-
-    el("name-json").textContent = erzeugt.json.name;
-    el("name-md").textContent   = erzeugt.md.name;
-    el("ziel-md").innerHTML = istBeitrag
-      ? 'gehört nach <code>_posts/</code>'
-      : 'gehört ins <code>Hauptverzeichnis</code> des Repositorys';
-    el("ergebnis").style.display = "block";
-
-    setStatus("Fertig. Der Klartext steckt in keiner der beiden Dateien.", "ok");
+    zeigeErgebnis(ergebnisse);
+    setStatus(
+      ergebnisse.length === 1
+        ? "Fertig. Der Klartext steckt in keiner der beiden Dateien."
+        : "Fertig: " + ergebnisse.length + " Beiträge verschlüsselt, alle mit demselben Passwort.",
+      "ok"
+    );
     el("ergebnis").scrollIntoView({ behavior: "smooth", block: "nearest" });
-  } catch (error) {
-    setStatus("Fehler beim Verschlüsseln: " + error.message, "error");
+  } catch (fehler) {
+    setStatus("Fehler beim Verschlüsseln: " + fehler.message, "error");
   } finally {
     el("los").disabled = false;
   }
-});
-
-el("dl-json").addEventListener("click", function () {
-  download(erzeugt.json.name, erzeugt.json.text, "application/json");
-});
-
-el("dl-md").addEventListener("click", function () {
-  download(erzeugt.md.name, erzeugt.md.text, "text/markdown");
 });
 
 /* --- Frueher Hinweis, falls Web Crypto fehlt --------------------------- */
