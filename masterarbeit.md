@@ -10,6 +10,7 @@ abgabe: "28. Februar 2025"
 fachgebiet: "Stochastik, zufällige Geometrie"
 permalink: /masterarbeit/
 pdf: /assets/pdf/masterarbeit.pdf
+pdf_title: "Invariance Principles for Random Walks on Delaunay Triangulations"
 pdf_info: "50 Seiten, 1,5 MB, Englisch"
 ---
 
