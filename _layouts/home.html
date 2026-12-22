@@ -94,7 +94,11 @@ layout: default
     {%- for post in site.posts %}
       {%- assign cat_slugs = "" -%}
       {%- for cat in post.categories -%}
-        {%- assign cat_slugs = cat_slugs | append: cat | slugify | append: "|" -%}
+        {%- comment -%} Erst einzeln slugifizieren: Liquid arbeitet die Filter von links
+           nach rechts ab, sonst wuerde die ganze Liste samt Trennzeichen
+           slugifiziert. {%- endcomment -%}
+        {%- assign slug = cat | slugify -%}
+        {%- assign cat_slugs = cat_slugs | append: slug | append: "|" -%}
       {%- endfor %}
 
       <article class="post-card{% if forloop.first %} featured{% endif %}"
