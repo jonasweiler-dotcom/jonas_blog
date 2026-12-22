@@ -1,6 +1,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if page.title %}{{ page.title }} · {{ site.title }}{% else %}{{ site.title }} — {{ site.description }}{% endif %}</title>
+
 {%- comment -%}
   Bei geschuetzten Seiten darf kein Auszug des Inhalts in die Beschreibung
   wandern - es gibt ohnehin keinen, weil der Inhalt verschluesselt ist.
@@ -9,9 +10,41 @@
 <meta name="description" content="Dieser Beitrag ist passwortgeschützt.">
 <meta name="robots" content="noindex, nofollow">
 {%- else -%}
-<meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+<meta name="description" content="{% if page.description %}{{ page.description | strip_html | truncate: 160 }}{% elsif page.excerpt %}{{ page.excerpt | strip_html | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 {%- endif -%}
+
+<meta name="theme-color" content="#f5f7fa">
 <link rel="alternate" type="application/rss+xml" title="{{ site.title }}" href="{{ '/feed.xml' | relative_url }}">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+{%- comment -%}
+  Das Farbschema muss feststehen, BEVOR der erste Pixel gezeichnet wird -
+  sonst blitzt beim Laden kurz die helle Seite auf. Deshalb steht dieses
+  Skript inline im Kopf und nicht in site.js.
+{%- endcomment -%}
+<script>
+  (function () {
+    try {
+      var stored = localStorage.getItem("jb-theme");
+      var system = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      var theme = stored || system;
+      document.documentElement.setAttribute("data-theme", theme);
+      document.documentElement.classList.remove("no-js");
+      if (theme === "dark") {
+        var m = document.querySelector('meta[name="theme-color"]');
+        if (m) m.setAttribute("content", "#080c14");
+      }
+    } catch (e) {
+      document.documentElement.setAttribute("data-theme", "light");
+      document.documentElement.classList.remove("no-js");
+    }
+  })();
+</script>
+
+{%- comment -%} Schriften: Grotesk fuer Ueberschriften, Serife fuer den
+  Fliesstext, Inter fuer Bedienelemente, Monospace fuer Messwerte. {%- endcomment -%}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+
 <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
 {% seo %}

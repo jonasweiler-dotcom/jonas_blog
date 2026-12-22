@@ -6,9 +6,9 @@ permalink: /impressum/
 
 ## Angaben gemäß § 5 DDG
 
-Jonas Weiler
-Urftstraße 31
-53949 Dahlem
+Jonas Weiler  
+Urftstraße 31  
+53949 Dahlem  
 Deutschland
 
 ## Kontakt
@@ -17,8 +17,8 @@ E-Mail: [Jonasweiler@hotmail.de](mailto:Jonasweiler@hotmail.de)
 
 ## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-Jonas Weiler
-Urftstraße 31
+Jonas Weiler  
+Urftstraße 31  
 53949 Dahlem
 
 ## Haftungsausschluss

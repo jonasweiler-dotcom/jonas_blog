@@ -8,13 +8,20 @@ Layout für die beiden Seiten zu Bachelor- und Masterarbeit.
 Der Kopf zieht die Eckdaten aus dem Front Matter der jeweiligen Seite, damit
 beide Seiten gleich aussehen und man die Angaben nicht im Fließtext suchen
 muss. Fehlt ein Feld, entfällt die Zeile einfach.
+
+Auf breiten Bildschirmen steht rechts ein Inhaltsverzeichnis. Es wird von
+assets/js/site.js aus den Überschriften des Textes erzeugt — es bleibt also
+auch dann richtig, wenn der Text später geändert wird.
 {%- endcomment -%}
 
-<div class="container">
+<div class="container container-wide">
 
-  <article class="entry">
+  <article class="entry has-dropcap">
 
-    <header class="thesis-header">
+    <div class="with-toc">
+     <div class="thesis-main">
+
+      <header class="thesis-header">
       {% if page.kicker %}<span class="thesis-kicker">{{ page.kicker }}</span>{% endif %}
 
       <h1 class="entry-title thesis-title">{{ page.title }}</h1>
@@ -40,10 +47,17 @@ muss. Fehlt ein Feld, entfällt die Zeile einfach.
           <div><dt>Fachgebiet</dt><dd>{{ page.fachgebiet }}</dd></div>
         {% endif %}
       </dl>
-    </header>
+      </header>
 
-    <div class="entry-content">
-      {{ content }}
+      <div class="entry-content thesis-body" data-toc-source>
+        {{ content }}
+      </div>
+
+     </div>
+
+     <aside class="toc" data-toc aria-label="Inhalt dieser Seite">
+       <p class="toc-title">Inhalt</p>
+     </aside>
     </div>
 
   </article>

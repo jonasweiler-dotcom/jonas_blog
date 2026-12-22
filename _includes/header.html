@@ -1,20 +1,51 @@
 <header class="site-header">
-  <div class="container container-wide">
+  <div class="container container-full">
     <div class="site-header-inner">
+
       <div class="site-branding">
-        <h1 class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></h1>
-        <p class="site-description">{{ site.description }}</p>
+        <span class="brand-mark" aria-hidden="true">{% include svg/brand-mark.svg %}</span>
+        <span>
+          <span class="site-title"><a href="{{ '/' | relative_url }}">{{ site.title }}</a></span>
+          <span class="site-tagline">{{ site.tagline | default: site.description }}</span>
+        </span>
       </div>
-      <nav class="main-navigation">
+
+      <nav class="main-navigation" id="hauptmenue" data-nav aria-label="Hauptnavigation">
         <ul>
-          {% for item in site.navigation %}
-            {% assign current_url = page.url | remove_first: site.baseurl %}
+          {%- for item in site.navigation %}
+            {%- assign current_url = page.url | remove_first: site.baseurl %}
             <li {% if current_url == item.url %}class="current-menu-item"{% endif %}>
-              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              <a href="{{ item.url | relative_url }}"{% if current_url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>
             </li>
-          {% endfor %}
+          {%- endfor %}
         </ul>
       </nav>
+
+      <div class="header-tools">
+        {%- comment -%}
+          Der Schalter traegt beide Symbole; welches sichtbar ist, entscheidet
+          das CSS anhand von data-theme am <html>. So gibt es kein Umschalten
+          per JavaScript beim Laden.
+        {%- endcomment -%}
+        <button class="theme-toggle" type="button" data-theme-toggle
+                aria-pressed="false" aria-label="Farbschema wechseln">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.6v2.1M12 19.3v2.1M4.3 4.3l1.5 1.5M18.2 18.2l1.5 1.5M2.6 12h2.1M19.3 12h2.1M4.3 19.7l1.5-1.5M18.2 5.8l1.5-1.5"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.3A8.6 8.6 0 0 1 9.7 3.5a8.6 8.6 0 1 0 10.8 10.8Z"/>
+          </svg>
+        </button>
+
+        <button class="nav-toggle" type="button" data-nav-toggle
+                aria-expanded="false" aria-controls="hauptmenue" aria-label="Menü öffnen">
+          <span class="nav-toggle-bars" aria-hidden="true"></span>
+        </button>
+      </div>
+
     </div>
   </div>
 </header>

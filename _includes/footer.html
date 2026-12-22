@@ -1,12 +1,52 @@
 <footer class="site-footer">
-  <div class="container container-wide">
-    <nav class="footer-navigation">
-      <ul>
-        {% for item in site.footer_navigation %}
-          <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
-        {% endfor %}
-      </ul>
-    </nav>
-    <p class="footer-credits">&copy; {{ 'now' | date: "%Y" }} {{ site.title }} · Mit Sorgfalt geschrieben</p>
+  <div class="container container-full">
+
+    <div class="site-footer-grid">
+
+      <div class="footer-about">
+        <span class="eyebrow">{{ site.title }}</span>
+        <p>{{ site.footer_text | default: site.description }}</p>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Seiten</p>
+        <nav class="footer-navigation" aria-label="Fußzeile: Seiten">
+          <ul>
+            {%- for item in site.footer_navigation %}
+              <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Rechtliches</p>
+        <nav class="footer-navigation" aria-label="Fußzeile: Rechtliches">
+          <ul>
+            {%- for item in site.legal_navigation %}
+              <li><a href="{{ item.url | relative_url }}">{{ item.title }}</a></li>
+            {%- endfor %}
+          </ul>
+        </nav>
+      </div>
+
+      <div>
+        <p class="footer-col-title">Kontakt</p>
+        <nav class="footer-navigation" aria-label="Fußzeile: Kontakt">
+          <ul>
+            <li><a href="mailto:{{ site.email }}">E-Mail schreiben</a></li>
+            <li><a href="{{ '/feed.xml' | relative_url }}">RSS-Feed</a></li>
+            <li><a href="{{ '/schach/' | relative_url }}">Partie vereinbaren</a></li>
+          </ul>
+        </nav>
+      </div>
+
+    </div>
+
+    <div class="site-footer-bottom">
+      <p class="footer-credits">&copy; {{ 'now' | date: "%Y" }} {{ site.author }}</p>
+      <p class="footer-credits">Jekyll · GitHub&nbsp;Pages · ohne Tracker</p>
+    </div>
+
   </div>
 </footer>

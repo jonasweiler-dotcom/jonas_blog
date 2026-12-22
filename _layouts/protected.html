@@ -8,6 +8,9 @@ layout: default
   in der JSON-Datei, auf die page.protected_payload zeigt. Hier steht nur das
   Eingabeformular; assets/js/protected.js laedt und entschluesselt den Inhalt.
 
+  Alle data-Attribute muessen genau so heissen wie hier - protected.js sucht
+  danach. Am Aussehen darf man beliebig drehen, an den Namen nicht.
+
   Titel und Datum bleiben absichtlich oeffentlich, damit die Seite verlinkbar
   und auffindbar bleibt. Soll auch der Titel geheim bleiben, setze in der
   Quelldatei einen neutralen Titel.
@@ -15,25 +18,37 @@ layout: default
 
 <div class="container">
 
-  <article class="entry">
+  <article class="entry has-dropcap">
 
     <header class="entry-header">
       {%- if page.date %}
       <div class="post-meta">
         <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
-        <span>·</span>
+        <span class="sep" aria-hidden="true">/</span>
         <span>Geschützter Beitrag</span>
+        {%- if page.reading_time %}
+          <span class="sep" aria-hidden="true">/</span>
+          <span>{{ page.reading_time }} min</span>
+        {%- endif %}
       </div>
       {%- endif %}
       <h1 class="entry-title">{{ page.title }}</h1>
-      {%- if page.subtitle %}<p class="site-description">{{ page.subtitle }}</p>{%- endif %}
+      {%- if page.subtitle %}<p class="entry-subtitle">{{ page.subtitle }}</p>{%- endif %}
     </header>
+
+    {%- comment -%}
+      Ein Motiv ueber dem Schloss. Es wird aus der Kategorie abgeleitet und
+      verraet nichts ueber den Inhalt - der liegt verschluesselt vor.
+    {%- endcomment -%}
+    <div class="protected-banner" aria-hidden="true">
+      {% include post-cover.html post=page %}
+    </div>
 
     {%- comment -%} Das Gate: sichtbar, solange nicht entschluesselt wurde. {%- endcomment -%}
     <div class="protected-gate" data-protected-gate data-payload="{{ page.protected_payload }}">
 
       <div class="protected-gate-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="28" height="28" fill="none"
+        <svg viewBox="0 0 24 24" width="26" height="26" fill="none"
              stroke="currentColor" stroke-width="1.6"
              stroke-linecap="round" stroke-linejoin="round">
           <rect x="4" y="10.5" width="16" height="10.5" rx="2.5"></rect>
@@ -83,11 +98,9 @@ layout: default
       Bis dahin leer und versteckt - es gibt also nichts, was ein
       Besucher ohne Passwort im Quelltext finden koennte.
     {%- endcomment -%}
-    <div class="entry-content" data-protected-content hidden></div>
+    <div class="entry-content" data-protected-content data-toc-source hidden></div>
 
-    <footer class="entry-footer">
-      <p>Geschrieben von {{ site.author }} · <a href="{{ '/' | relative_url }}">← Zurück zur Übersicht</a></p>
-    </footer>
+    {% include entry-footer.html %}
 
   </article>
 
