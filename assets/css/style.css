@@ -1333,6 +1333,21 @@ li::marker { color: var(--accent); }
 /* Bewusst Flexbox statt Raster: bei fuenf Angaben in drei Spalten bliebe
    im Raster eine leere Zelle stehen. Im Flexlayout wachsen die Felder der
    letzten Zeile auf die volle Breite, die Tafel bleibt geschlossen. */
+/* Hinweis "im Aufbau" im Hero der Startseite */
+.site-note {
+  max-width: 34rem;
+  margin: 1.4rem 0 1.8rem;
+  padding: 0.85rem 1.1rem;
+  border: 1px dashed var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 14px;
+  background: var(--surface);
+  font-family: var(--font-ui);
+  font-size: 0.9rem;
+}
+.site-note strong { display: block; color: var(--accent); }
+.site-note p { margin: 0.25rem 0 0; color: var(--ink-soft); line-height: 1.55; }
+
 /* PDF-Download unter den Eckdaten: Originaltitel als Linkkarte */
 .thesis-download {
   display: block;

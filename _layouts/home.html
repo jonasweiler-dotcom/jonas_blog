@@ -29,6 +29,13 @@ layout: default
 
       <p class="hero-lead">{{ site.hero_lead | default: site.description }}</p>
 
+      {% comment %} Hinweis zum Stand der Seite; bei Bedarf einfach löschen. {% endcomment %}
+      <aside class="site-note" aria-label="Hinweis zum Stand der Website">
+        <strong>Im Aufbau</strong>
+        <p>Diese Website ist noch eine Baustelle, und ich habe keine Ahnung, wo genau das hinführt.
+           Teilweise geht es hier um die Auseinandersetzung mit Vibe-Coding und KI.</p>
+      </aside>
+
       <div class="hero-actions">
         <a class="btn btn-primary" href="#beitraege">Beiträge lesen <span class="arrow" aria-hidden="true">→</span></a>
         <a class="btn btn-ghost" href="{{ '/schach/' | relative_url }}">Partie Schach spielen</a>
