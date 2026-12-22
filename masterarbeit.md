@@ -9,6 +9,8 @@ betreuung: "Prof. Dr. Martin Slowik"
 abgabe: "28. Februar 2025"
 fachgebiet: "Stochastik, zufällige Geometrie"
 permalink: /masterarbeit/
+pdf: /assets/pdf/masterarbeit.pdf
+pdf_info: "50 Seiten, 1,5 MB, Englisch"
 ---
 
 Es gibt ein Ergebnis in der Wahrscheinlichkeitstheorie, das so robust ist, dass

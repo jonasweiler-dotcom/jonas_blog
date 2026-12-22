@@ -9,6 +9,8 @@ betreuung: "Prof. Dr. Martin Slowik, Prof. Dr. Leif Döring"
 abgabe: "Januar 2022"
 fachgebiet: "Stochastik, statistische Physik"
 permalink: /bachelorarbeit/
+pdf: /assets/pdf/bachelorarbeit.pdf
+pdf_info: "39 Seiten, 0,6 MB, Deutsch"
 ---
 
 Stell dir vor, du holst eine Flasche Bier aus dem Gefrierfach. Sie ist flüssig.
