@@ -48,12 +48,15 @@ auch dann richtig, wenn der Text später geändert wird.
         {% endif %}
       </dl>
 
-      {% comment %} Download-Knopf: erscheint nur, wenn die Seite ein "pdf:" im Front Matter hat. {% endcomment %}
+      {% comment %}
+        Download der Arbeit: erscheint nur mit "pdf:" im Front Matter.
+        "pdf_title" ist der Originaltitel vom Titelblatt.
+      {% endcomment %}
       {% if page.pdf %}
-        <p class="thesis-download">
-          <a class="btn btn-primary" href="{{ page.pdf | relative_url }}">Ganze Arbeit als PDF</a>
-          {% if page.pdf_info %}<span>{{ page.pdf_info }}</span>{% endif %}
-        </p>
+        <a class="thesis-download" href="{{ page.pdf | relative_url }}">
+          <strong>{{ page.pdf_title | default: page.kicker }}</strong>
+          <span>PDF{% if page.pdf_info %} · {{ page.pdf_info }}{% endif %}</span>
+        </a>
       {% endif %}
       </header>
 

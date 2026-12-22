@@ -10,6 +10,7 @@ abgabe: "Januar 2022"
 fachgebiet: "Stochastik, statistische Physik"
 permalink: /bachelorarbeit/
 pdf: /assets/pdf/bachelorarbeit.pdf
+pdf_title: "Metastabiles Verhalten des Curie-Weiss Modells auf zufälligen Graphen"
 pdf_info: "39 Seiten, 0,6 MB, Deutsch"
 ---
 
