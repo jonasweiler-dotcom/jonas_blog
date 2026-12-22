@@ -1,0 +1,4 @@
+{%- comment -%} Aufruf: {% include date-de.html date=page.date %} {%- endcomment -%}
+{%- assign monate = "Januar,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+{%- assign m = include.date | date: "%-m" | minus: 1 -%}
+{{- include.date | date: "%-d" }}. {{ monate[m] }} {{ include.date | date: "%Y" -}}

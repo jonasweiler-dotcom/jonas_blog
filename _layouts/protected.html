@@ -23,7 +23,7 @@ layout: default
     <header class="entry-header">
       {%- if page.date %}
       <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-de.html date=page.date %}</time>
         <span class="sep" aria-hidden="true">/</span>
         <span>Geschützter Beitrag</span>
         {%- if page.reading_time %}

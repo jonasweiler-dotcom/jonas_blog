@@ -25,7 +25,7 @@ layout: default
     <div class="hero-copy">
       <span class="eyebrow">{{ site.hero_eyebrow | default: "Notizen aus Mathematik, Alltag und Schach" }}</span>
 
-      <h1>Ich schreibe über das, was sich <span class="accent">rechnen</span> lässt. Und über den Rest.</h1>
+      <h1>Über Zahlen, Ausdauer und <span class="accent">gute Züge</span>.</h1>
 
       <p class="hero-lead">{{ site.hero_lead | default: site.description }}</p>
 
@@ -46,10 +46,6 @@ layout: default
         <div class="stat">
           <span class="stat-value">2</span>
           <span class="stat-label">Abschlussarbeiten</span>
-        </div>
-        <div class="stat">
-          <span class="stat-value">{{ locked_total }}</span>
-          <span class="stat-label">privat</span>
         </div>
       </div>
     </div>
@@ -75,7 +71,7 @@ layout: default
       <h2>Beiträge</h2>
       <p>
         {%- if newest -%}
-          Zuletzt am {{ newest.date | date: site.date_format }}.
+          Zuletzt am {% include date-de.html date=newest.date %}.
           {%- if locked_total > 0 %} {{ locked_total }} davon {% if locked_total == 1 %}ist{% else %}sind{% endif %} passwortgeschützt.{% endif -%}
         {%- else -%}
           Hier erscheint bald der erste Beitrag.
@@ -132,10 +128,10 @@ layout: default
           {%- endif %}
 
           <div class="post-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
+            <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-de.html date=post.date %}</time>
             {%- if post.categories.size > 0 %}
               <span class="sep" aria-hidden="true">/</span>
-              <span>{{ post.categories | join: ", " }}</span>
+              <span>{% for c in post.categories %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
             {%- endif %}
             {%- if post.reading_time %}
               <span class="sep" aria-hidden="true">/</span>
@@ -175,9 +171,7 @@ layout: default
 
 <div class="container container-wide">
 
-  <div class="ornament"><span>◆ ◆ ◆</span></div>
-
-  <div class="section-head">
+    <div class="section-head">
     <div>
       <span class="eyebrow">Außerdem hier</span>
       <h2>Längere Sachen</h2>

@@ -23,11 +23,15 @@
     {%- when "reisen", "unterwegs" -%}{%- assign motif = "sea" -%}
     {%- when "persönliches", "persoenliches" -%}{%- assign motif = "origin" -%}
     {%- when "psychologie", "wissenschaft", "daten" -%}{%- assign motif = "data" -%}
+    {%- when "sport", "triathlon" -%}{%- assign motif = "sea" -%}
+    {%- when "beruf" -%}{%- assign motif = "data" -%}
+    {%- when "schach" -%}{%- assign motif = "chess" -%}
     {%- else -%}{%- assign motif = "default" -%}
   {%- endcase -%}
 {%- endif -%}
 
 {%- case motif -%}
+  {%- when "chess"   -%}{% include svg/cover-chess.svg %}
   {%- when "archive" -%}{% include svg/cover-archive.svg %}
   {%- when "sea"     -%}{% include svg/cover-sea.svg %}
   {%- when "origin"  -%}{% include svg/cover-origin.svg %}

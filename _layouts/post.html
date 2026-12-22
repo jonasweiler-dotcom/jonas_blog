@@ -7,10 +7,10 @@ layout: default
 
     <header class="entry-header">
       <div class="post-meta">
-        <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: site.date_format }}</time>
+        <time datetime="{{ page.date | date_to_xmlschema }}">{% include date-de.html date=page.date %}</time>
         {%- if page.categories.size > 0 %}
           <span class="sep" aria-hidden="true">/</span>
-          <span>{{ page.categories | join: ", " }}</span>
+          <span>{% for c in page.categories %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
         {%- endif %}
         {%- if page.reading_time %}
           <span class="sep" aria-hidden="true">/</span>

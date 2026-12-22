@@ -525,6 +525,9 @@ function buildWrapper(meta, payloadUrl) {
   ];
   if (meta.datum)  { lines.push("date: " + yamlQuote(meta.datum)); }
   if (meta.teaser) { lines.push("teaser: " + yamlQuote(meta.teaser)); }
+  /* Oeffentliche Metadaten: Sie steuern Filter und Kartenmotiv. */
+  if (meta.kategorien) { lines.push("categories: " + meta.kategorien); }
+  if (meta.lesezeit) { lines.push("reading_time: " + meta.lesezeit); }
   lines.push(
     "---",
     "",
@@ -589,6 +592,10 @@ function parseDatei(name, text) {
     meta.teaser = entnimm("teaser");
     var datum = /^date:\s*(\d{4}-\d{2}-\d{2})/m.exec(fm);
     if (datum) { meta.datum = datum[1]; }
+    var kat = /^categories:\s*(\[[^\]\n]*\])/m.exec(fm);
+    if (kat) { meta.kategorien = kat[1]; }
+    var zeit = /^reading_time:\s*(\d+)/m.exec(fm);
+    if (zeit) { meta.lesezeit = zeit[1]; }
   }
 
   /* Aus "2026-04-15-altes-buch.md" Datum und Slug ableiten.
@@ -624,6 +631,8 @@ function leseDatei(file) {
 
 /* Der Stapel: leer bedeutet Einzelbetrieb mit den Formularfeldern. */
 var stapel = [];
+/* Zuletzt geladene Einzeldatei, fuer Felder ohne Eingabefeld. */
+var geladen = {};
 
 function zeigeStapel() {
   var box = el("stapel-liste");
@@ -682,6 +691,7 @@ el("datei-eingabe").addEventListener("change", async function (event) {
       el("datum").value  = meta.datum;
       el("teaser").value = meta.teaser;
       el("inhalt").value = meta.inhalt;
+      geladen = meta;
       stapel = [];
       zeigeStapel();
       setStatus("Datei „" + dateien[0].name + "“ geladen.", "ok");
@@ -788,7 +798,10 @@ el("formular").addEventListener("submit", async function (event) {
     titel:  el("titel").value.trim(),
     datum:  el("datum").value,
     teaser: el("teaser").value.trim(),
-    inhalt: el("inhalt").value
+    inhalt: el("inhalt").value,
+    kategorien: geladen.kategorien,
+    lesezeit: geladen.lesezeit,
+    slug: geladen.slug
   }];
 
   var leer = aufgaben.filter(function (a) { return !a.inhalt.trim(); });

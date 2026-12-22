@@ -43,8 +43,8 @@ Aufbau dieser Datei
   --ink-muted:     #616e84;
 
   /* Linien */
-  --line:          #d9e0ea;
-  --line-soft:     #e8edf4;
+  --line:          #e4e9f1;
+  --line-soft:     #eef1f7;
 
   /* Akzente — Kobalt traegt die Marke, die uebrigen drei sind fuer
      Kategorien, Diagramme und Zustaende da. */
@@ -63,16 +63,17 @@ Aufbau dieser Datei
   --rose-soft:     #fce3e9;
 
   /* Schriftfamilien */
-  --font-display: 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-display: 'Manrope', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   --font-body:    'Source Serif 4', 'Source Serif Pro', Georgia, 'Times New Roman', serif;
   --font-ui:      'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
-  --font-mono:    'JetBrains Mono', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+  --font-code:    'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-mono:    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
   /* Radien */
-  --r-xs: 4px;
-  --r-sm: 8px;
-  --r-md: 14px;
-  --r-lg: 22px;
+  --r-xs: 8px;
+  --r-sm: 12px;
+  --r-md: 18px;
+  --r-lg: 24px;
   --r-pill: 999px;
 
   /* Schatten — im hellen Schema weich und kuehl */
@@ -270,12 +271,12 @@ blockquote cite {
   font-family: var(--font-mono);
   font-size: 0.72em;
   font-style: normal;
-  letter-spacing: 0.04em;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
 code, kbd, samp {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.86em;
   background: var(--surface-2);
   border: 1px solid var(--line-soft);
@@ -317,8 +318,7 @@ th {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
   border-bottom: 1px solid var(--line);
 }
@@ -377,8 +377,7 @@ li::marker { color: var(--accent); }
   font-family: var(--font-mono);
   font-size: 0.7rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
 }
 .eyebrow::before {
@@ -406,7 +405,7 @@ li::marker { color: var(--accent); }
 .ornament span {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  letter-spacing: 0.25em;
+  letter-spacing: 0;
   opacity: 0.8;
 }
 
@@ -457,8 +456,7 @@ li::marker { color: var(--accent); }
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   padding: 0.38em 0.75em;
   border-radius: var(--r-pill);
   border: 1px solid var(--line);
@@ -548,8 +546,7 @@ li::marker { color: var(--accent); }
   display: block;
   font-family: var(--font-mono);
   font-size: 0.63rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin: 0.15rem 0 0;
 }
@@ -761,8 +758,7 @@ li::marker { color: var(--accent); }
   margin-top: 0.4rem;
   font-family: var(--font-mono);
   font-size: 0.63rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
@@ -788,8 +784,7 @@ li::marker { color: var(--accent); }
   border-top: 1px solid var(--line-soft);
   font-family: var(--font-mono);
   font-size: 0.64rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 .hero-figure-caption .dot {
@@ -909,8 +904,7 @@ li::marker { color: var(--accent); }
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 .post-meta .sep { opacity: 0.45; }
@@ -939,8 +933,7 @@ li::marker { color: var(--accent); }
   font-family: var(--font-mono);
   font-size: 0.63rem;
   font-weight: 500;
-  letter-spacing: 0.11em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   padding: 0.3em 0.6em;
   border-radius: var(--r-xs);
   border: 1px solid;
@@ -1062,8 +1055,7 @@ li::marker { color: var(--accent); }
   margin-top: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.66rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--tint, var(--accent));
 }
 
@@ -1360,8 +1352,7 @@ li::marker { color: var(--accent); }
 .thesis-facts dt {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 .thesis-facts dd {
@@ -1380,8 +1371,7 @@ li::marker { color: var(--accent); }
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent-ink);
   background: var(--accent);
   padding: 0.4em 0.8em;
@@ -1421,8 +1411,7 @@ li::marker { color: var(--accent); }
 .toc-title {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin: 0 0 0.85rem;
 }
@@ -1480,8 +1469,7 @@ li::marker { color: var(--accent); }
   margin-right: 0.6em;
   font-family: var(--font-mono);
   font-size: 0.72em;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
 }
 
@@ -1553,8 +1541,7 @@ li::marker { color: var(--accent); }
   font-family: var(--font-mono);
   font-size: 0.73rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--accent);
   list-style: none;
   transition: background 0.15s ease;
@@ -1628,7 +1615,7 @@ span.formula {
     margin-top: 0.55rem;
     font-family: var(--font-mono);
     font-size: 0.66rem;
-    letter-spacing: 0.06em;
+    letter-spacing: 0;
     color: var(--ink-muted);
   }
 }
@@ -1693,8 +1680,7 @@ span.formula {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
@@ -1861,8 +1847,7 @@ span.formula {
 .footer-col-title {
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  letter-spacing: 0;
   color: var(--ink-muted);
   margin: 0 0 0.9rem;
 }
@@ -1889,7 +1874,7 @@ span.formula {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   color: var(--ink-muted);
 }
 
@@ -1968,7 +1953,7 @@ span.formula {
 .signal .s-line-3 { fill: none; stroke: var(--violet); stroke-width: 1.4; stroke-dasharray: 4 5; opacity: 0.75; }
 .signal .s-dot   { fill: var(--accent); }
 .signal .s-dot-2 { fill: var(--teal); }
-.signal .s-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.1em; fill: var(--ink-muted); text-transform: uppercase; }
+.signal .s-label { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0; fill: var(--ink-muted); text-transform: uppercase; }
 .signal .s-value { font-family: var(--font-display); font-size: 25px; font-weight: 650; fill: var(--ink); }
 .signal .s-bar   { fill: var(--accent); opacity: 0.22; }
 .signal .s-bar-hi { fill: var(--accent); opacity: 0.8; }
@@ -2006,3 +1991,101 @@ span.formula {
   text-underline-offset: 0.2em;
   text-decoration-thickness: 1px;
 }
+
+
+/* ==========================================================================
+   14  Feinschliff
+   --------------------------------------------------------------------------
+   Ruhiger und runder: kein Millimeterraster, weiche Schatten statt harter
+   Rahmen, groessere Labels in Satzschreibung, keine Initialen.
+   ========================================================================== */
+
+/* Hintergrund: nur noch ein Lichtschein, der mit der Seite mitscrollt */
+body { position: relative; }
+body::before { display: none; }
+body::after { position: absolute; height: 60rem; bottom: auto; }
+
+h1, h2, h3, h4 { font-weight: 750; letter-spacing: -0.025em; }
+.site-title, .post-card-title, .topic-card h3, .chess-format h3 { font-weight: 700; }
+
+.eyebrow { font-size: 0.85rem; font-weight: 600; }
+.eyebrow::before { display: none; }
+
+.post-meta, .stat-label, .site-tagline, .hero-figure-caption,
+.thesis-facts dt, .footer-col-title, .toc-title, .chess-format-duration,
+.topic-card-cta, .footer-credits, th, .protected-status,
+.figure figcaption::after, .detail > summary { font-size: 0.82rem; }
+.site-tagline { font-size: 0.72rem; }
+
+.chip { font-size: 0.82rem; font-weight: 500; padding: 0.45em 0.95em; }
+.badge { font-size: 0.74rem; font-weight: 600; border: 0; border-radius: var(--r-pill); padding: 0.35em 0.8em; }
+.thesis-kicker { font-size: 0.8rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); }
+
+/* Karten: Schatten traegt die Form, die Linie ist nur noch angedeutet */
+.post-card, .topic-card, .chess-format, .chess-embed, .hero-figure,
+.chess-board-figure, .figure, .protected-gate, .protected-banner,
+.thesis-facts {
+  border-color: var(--line-soft);
+  box-shadow: 0 1px 2px rgba(16, 28, 56, 0.04), 0 12px 32px -18px rgba(16, 28, 56, 0.18);
+}
+:root[data-theme="dark"] :is(.post-card, .topic-card, .chess-format, .chess-embed,
+.hero-figure, .chess-board-figure, .figure, .protected-gate, .thesis-facts) {
+  border-color: var(--line);
+}
+.post-card:hover, .topic-card:hover, .chess-format.is-clickable:hover {
+  box-shadow: 0 2px 4px rgba(16, 28, 56, 0.05), 0 24px 48px -22px rgba(16, 28, 56, 0.28);
+}
+.topic-card::before, .chess-format::before { display: none; }
+.topic-card-icon, .chess-consent-icon { border-radius: 50%; }
+.thumb-lock { border-radius: 50%; }
+
+.main-navigation a { border-radius: var(--r-pill); }
+@media (min-width: 921px) {
+  .main-navigation .current-menu-item a { background: var(--accent-soft); color: var(--accent); }
+  .main-navigation .current-menu-item a::after { display: none; }
+}
+.theme-toggle, .nav-toggle { border-radius: 50%; }
+.protected-input, .protected-button { border-radius: var(--r-pill); }
+.protected-gate::before { display: none; }
+
+/* Kennzahlen ohne Kaesten */
+.stat-strip { display: flex; flex-wrap: wrap; gap: 2.5rem; border: 0; background: none; border-radius: 0; margin-top: 2.4rem; }
+.stat { background: none; box-shadow: none; padding: 0; }
+
+/* Oberflaechentexte in Inter, die Serife bleibt dem Fliesstext der Artikel */
+.hero-lead, .excerpt, .topic-card p, .chess-format p, .chess-consent p,
+.chess-board-figure p, .section-head p, .protected-gate-text,
+.entry-subtitle, .thesis-subtitle, .chess-booking-note { font-family: var(--font-ui); }
+
+.hero h1 { font-size: clamp(2.2rem, 1.3rem + 3.4vw, 3.5rem); line-height: 1.12; letter-spacing: -0.035em; }
+.hero h1 .accent { font-style: normal; }
+
+.has-dropcap .entry-content > p:first-of-type::first-letter {
+  float: none; font: inherit; color: inherit; margin: 0;
+}
+.entry-header::after { display: none; }
+.ornament { display: none; }
+.site-content > .container + .container { margin-top: 2rem; }
+.post-list + .section-head, .site-content .topic-grid { margin-bottom: 0; }
+.site-content > .container:last-child .section-head { margin-top: 4rem; }
+.section-head { border-bottom: 0; padding-bottom: 0; }
+
+/* Motiv Schach */
+.cover .c-sq { fill: var(--tint); opacity: 0.16; }
+
+body::after {
+  background:
+    radial-gradient(ellipse 60% 45% at 15% 0%, color-mix(in oklab, var(--accent) 13%, transparent), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 92% 6%, color-mix(in oklab, var(--teal) 11%, transparent), transparent 70%);
+}
+.chip { text-transform: capitalize; }
+.signal .s-grid { display: none; }
+.signal .s-label { font-family: var(--font-ui); letter-spacing: 0; text-transform: none; font-size: 13px; }
+.cover .c-grid { display: none; }
+
+/* Die Ueberlappung haengt am Schloss-Kasten, nicht am Motivband: nach dem
+   Entschluesseln verschwindet der Kasten, und der Text darf das Bild dann
+   nicht verdecken. */
+.protected-banner { margin: 2rem 0 2.5rem; }
+.protected-gate { margin-top: -6.5rem; }
+@media (max-width: 620px) { .protected-gate { margin-top: -5.5rem; } }
