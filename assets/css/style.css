@@ -1333,6 +1333,16 @@ li::marker { color: var(--accent); }
 /* Bewusst Flexbox statt Raster: bei fuenf Angaben in drei Spalten bliebe
    im Raster eine leere Zelle stehen. Im Flexlayout wachsen die Felder der
    letzten Zeile auf die volle Breite, die Tafel bleibt geschlossen. */
+/* PDF-Download unter den Eckdaten einer Abschlussarbeit */
+.thesis-download {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1.4rem 0 0;
+}
+.thesis-download span { font-size: 0.85rem; color: var(--ink-muted); }
+
 .thesis-facts {
   display: flex;
   flex-wrap: wrap;
