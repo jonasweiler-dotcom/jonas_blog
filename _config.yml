@@ -4,6 +4,18 @@ description: Gedanken aus dem Alltag
 author: Jonas Weiler
 email: Jonasweiler@hotmail.de
 
+# Texte, die nur im Design vorkommen. Die Kurzzeile steht unter dem Titel im
+# Kopf, der Hero-Text auf der Startseite, der Fusstext in der Fusszeile.
+tagline: "Mathematik · Alltag · Schach"
+hero_eyebrow: "Zufall, Modelle, Alltag"
+hero_lead: >-
+  Wirtschaftsmathematiker, hauptberuflich in Reservierung und Risikomanagement
+  unterwegs. Hier stehen Beiträge aus dem Alltag, zwei Abschlussarbeiten zum
+  Mitlesen und eine offene Einladung zu einer Partie Schach.
+footer_text: >-
+  Ein persönlicher Blog über Zufall, Modelle und die Dinge dazwischen.
+  Ohne Tracker, ohne Cookies, ohne Newsletter.
+
 # Wenn dein Repo z.B. "warmes-tagebuch" heißt und auf username.github.io/warmes-tagebuch liegt,
 # dann musst du baseurl auf "/warmes-tagebuch" setzen. Für ein User-Repo (username.github.io)
 # bleibt baseurl leer.
@@ -35,7 +47,10 @@ navigation:
   - title: Impressum
     url: /impressum/
 
+# Fusszeile, Spalte "Seiten"
 footer_navigation:
+  - title: Beiträge
+    url: /
   - title: Schach spielen
     url: /schach/
   - title: Bachelorarbeit
@@ -44,12 +59,15 @@ footer_navigation:
     url: /masterarbeit/
   - title: Über mich
     url: /ueber-mich/
+
+# Fusszeile, Spalte "Rechtliches". Impressum und Datenschutz muessen von
+# jeder Seite aus erreichbar sein - deshalb stehen sie hier und nicht nur
+# in der Hauptnavigation.
+legal_navigation:
   - title: Impressum
     url: /impressum/
   - title: Datenschutz
     url: /datenschutz/
-  - title: RSS
-    url: /feed.xml
 
 # ---------------------------------------------------------------------------
 # Schach-Buchungsseite (/schach/)

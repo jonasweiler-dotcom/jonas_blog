@@ -1,11 +1,19 @@
 <!doctype html>
-<html lang="{{ site.lang | default: 'de' }}">
+<html lang="{{ site.lang | default: 'de' }}" class="no-js">
 <head>
   {% include head.html %}
 </head>
 <body>
 
 <a class="screen-reader-text" href="#main">Zum Inhalt springen</a>
+
+{%- comment -%}
+  Der Lesefortschritt steht nur auf Seiten mit laengerem Text. Auf der
+  Startseite waere er sinnlos.
+{%- endcomment -%}
+{%- if page.layout == 'post' or page.layout == 'thesis' or page.layout == 'protected' or page.layout == 'page' %}
+<div class="progress-rail" aria-hidden="true"><div class="progress-bar" data-progress></div></div>
+{%- endif %}
 
 <div class="site">
 
@@ -18,6 +26,8 @@
   {% include footer.html %}
 
 </div>
+
+<script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 
 </body>
 </html>

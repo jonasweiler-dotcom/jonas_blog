@@ -1,0 +1,40 @@
+{%- comment -%}
+  Motiv einer Beitragskarte.
+
+  Aufruf:  {% include post-cover.html post=post %}
+
+  Welches Motiv gezeichnet wird, bestimmt - in dieser Reihenfolge -
+    1. das Feld "cover" im Front Matter des Beitrags,
+    2. die erste Kategorie,
+    3. das Standardmotiv.
+
+  Die Motive liegen als SVG in _includes/svg/cover-*.svg und tragen nur
+  Klassen; ihre Farben kommen aus assets/css/style.css. Sie passen sich
+  deshalb von allein an das gewaehlte Farbschema an.
+{%- endcomment -%}
+
+{%- assign p = include.post -%}
+{%- assign motif = p.cover -%}
+
+{%- if motif == nil or motif == "" -%}
+  {%- assign first_cat = p.categories | first | downcase -%}
+  {%- case first_cat -%}
+    {%- when "bücher", "buecher", "literatur" -%}{%- assign motif = "archive" -%}
+    {%- when "reisen", "unterwegs" -%}{%- assign motif = "sea" -%}
+    {%- when "persönliches", "persoenliches" -%}{%- assign motif = "origin" -%}
+    {%- when "psychologie", "wissenschaft", "daten" -%}{%- assign motif = "data" -%}
+    {%- when "sport", "triathlon" -%}{%- assign motif = "sea" -%}
+    {%- when "beruf" -%}{%- assign motif = "data" -%}
+    {%- when "schach" -%}{%- assign motif = "chess" -%}
+    {%- else -%}{%- assign motif = "default" -%}
+  {%- endcase -%}
+{%- endif -%}
+
+{%- case motif -%}
+  {%- when "chess"   -%}{% include svg/cover-chess.svg %}
+  {%- when "archive" -%}{% include svg/cover-archive.svg %}
+  {%- when "sea"     -%}{% include svg/cover-sea.svg %}
+  {%- when "origin"  -%}{% include svg/cover-origin.svg %}
+  {%- when "data"    -%}{% include svg/cover-data.svg %}
+  {%- else           -%}{% include svg/cover-default.svg %}
+{%- endcase -%}

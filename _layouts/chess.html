@@ -17,6 +17,9 @@ layout: default
 
   Der Fallback-Link darunter funktioniert ohne JavaScript und ohne iframe.
 
+  Alle data-Attribute muessen genau so heissen wie hier - assets/js/
+  chess-booking.js sucht danach.
+
   Konfiguriert wird der Kalender in _config.yml unter dem Schluessel "chess".
 {%- endcomment -%}
 
@@ -24,12 +27,12 @@ layout: default
 
 <div class="container">
 
-  <article class="entry">
+  <article class="entry has-dropcap">
 
     <header class="entry-header">
       <span class="eyebrow">Einladung</span>
       <h1 class="entry-title">{{ page.title }}</h1>
-      {%- if page.subtitle %}<p class="site-description">{{ page.subtitle }}</p>{%- endif %}
+      {%- if page.subtitle %}<p class="entry-subtitle">{{ page.subtitle }}</p>{%- endif %}
     </header>
 
     <div class="entry-content">
@@ -41,6 +44,27 @@ layout: default
 </div>
 
 <div class="container container-wide">
+
+  {%- comment -%}
+    Das Brett als Bild zur Einladung. Reines SVG, faerbt sich mit dem
+    Farbschema mit und laedt nichts nach.
+  {%- endcomment -%}
+  <div class="chess-board-figure" data-reveal>
+    <div>{% include svg/chess-board.svg %}</div>
+    <div>
+      <span class="eyebrow">Am Brett, nicht am Bildschirm</span>
+      <h3>Drei Formate, eine Verabredung</h3>
+      <p>
+        Such dir unten eine Spielform aus. Ein Klick darauf öffnet den Kalender
+        direkt beim passenden Termin — und ist zugleich die Einwilligung, den
+        Kalender von Cal.com zu laden.
+      </p>
+      <p>
+        Figuren bringe ich mit, Uhr auch. Du brauchst nur Zeit
+        {%- if chess.zeiten and chess.zeiten != "" %} — gespielt wird {{ chess.zeiten }}{% endif -%}.
+      </p>
+    </div>
+  </div>
 
   {%- comment -%}
     Die Spielformen. Ist ein Kalender konfiguriert und traegt das Format einen
@@ -71,19 +95,21 @@ layout: default
     {%- endfor %}
   </div>
 
-  <div class="ornament"><span>♟</span></div>
-
   {%- comment -%} Der eigentliche Buchungsbereich {%- endcomment -%}
   <section class="chess-booking" aria-labelledby="buchung">
 
-    <h2 id="buchung" class="chess-booking-title">Termin aussuchen</h2>
-
-    <p class="chess-booking-note">
-      Alle Termine finden am Brett statt. Wo genau, klären wir in der Bestätigung.
-      {%- if chess.zeiten and chess.zeiten != "" %}
-        Gespielt wird {{ chess.zeiten }}.
-      {%- endif %}
-    </p>
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">Buchung</span>
+        <h2 id="buchung" class="chess-booking-title">Termin aussuchen</h2>
+        <p class="chess-booking-note">
+          Alle Termine finden am Brett statt. Wo genau, klären wir in der Bestätigung.
+          {%- if chess.zeiten and chess.zeiten != "" %}
+            Gespielt wird {{ chess.zeiten }}.
+          {%- endif %}
+        </p>
+      </div>
+    </div>
 
     {%- if chess.cal_link and chess.cal_link != "" -%}
 
@@ -146,21 +172,23 @@ layout: default
         statt eines kaputten Embeds einen ehrlichen Hinweis plus die
         E-Mail-Variante. Damit ist die Seite ab sofort benutzbar.
       {%- endcomment -%}
-      <div class="chess-consent">
-        <div class="chess-consent-icon" aria-hidden="true">♞</div>
-        <h3>Der Online-Kalender ist noch nicht eingerichtet</h3>
-        <p>
-          Bis dahin geht es per E-Mail genauso gut: Schreib mir zwei, drei
-          Terminvorschläge, und ich bestätige dir einen davon.
-          {%- if chess.zeiten and chess.zeiten != "" %}
-            Gespielt wird {{ chess.zeiten }}.
-          {%- endif %}
-        </p>
-        <a
-          class="chess-consent-button"
-          href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}&amp;body={{ 'Hallo Jonas,%0D%0A%0D%0Aich würde gern eine Partie Schach gegen dich spielen.%0D%0A%0D%0AMeine Terminvorschläge:%0D%0A- %0D%0A- %0D%0A- %0D%0A%0D%0ASpielform (Blitzpartie / Schnellschach / Partie ohne Uhr):%0D%0A%0D%0AViele Grüße%0D%0A' }}">
-          Terminanfrage schreiben
-        </a>
+      <div class="chess-embed">
+        <div class="chess-consent">
+          <div class="chess-consent-icon" aria-hidden="true">♞</div>
+          <h3>Der Online-Kalender ist noch nicht eingerichtet</h3>
+          <p>
+            Bis dahin geht es per E-Mail genauso gut: Schreib mir zwei, drei
+            Terminvorschläge, und ich bestätige dir einen davon.
+            {%- if chess.zeiten and chess.zeiten != "" %}
+              Gespielt wird {{ chess.zeiten }}.
+            {%- endif %}
+          </p>
+          <a
+            class="chess-consent-button"
+            href="mailto:{{ site.email }}?subject={{ 'Schachpartie – Terminanfrage' | uri_escape }}&amp;body={{ 'Hallo Jonas,%0D%0A%0D%0Aich würde gern eine Partie Schach gegen dich spielen.%0D%0A%0D%0AMeine Terminvorschläge:%0D%0A- %0D%0A- %0D%0A- %0D%0A%0D%0ASpielform (Blitzpartie / Schnellschach / Partie ohne Uhr):%0D%0A%0D%0AViele Grüße%0D%0A' }}">
+            Terminanfrage schreiben
+          </a>
+        </div>
       </div>
 
     {%- endif -%}

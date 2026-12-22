@@ -1,0 +1,15 @@
+{%- comment -%}
+  Fuss eines Beitrags: Autorzeile links, Rueckweg rechts. Steht in einem
+  eigenen Include, weil ihn Beitraege und geschuetzte Beitraege teilen.
+{%- endcomment -%}
+<footer class="entry-footer">
+  <div class="entry-footer-row">
+    <span class="entry-footer-author">
+      <span class="entry-footer-avatar" aria-hidden="true">{{ site.author | slice: 0, 1 }}</span>
+      <span>Geschrieben von {{ site.author }}</span>
+    </span>
+    <a class="btn btn-ghost" href="{{ '/' | relative_url }}">
+      <span aria-hidden="true">←</span> Alle Beiträge
+    </a>
+  </div>
+</footer>

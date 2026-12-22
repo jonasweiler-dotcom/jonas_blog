@@ -3,18 +3,17 @@ layout: default
 ---
 
 <div class="container">
-
   <article class="entry">
 
     <header class="entry-header">
+      {% if page.kicker %}<span class="eyebrow">{{ page.kicker }}</span>{% endif %}
       <h1 class="entry-title">{{ page.title }}</h1>
-      {% if page.subtitle %}<p class="site-description">{{ page.subtitle }}</p>{% endif %}
+      {% if page.subtitle %}<p class="entry-subtitle">{{ page.subtitle }}</p>{% endif %}
     </header>
 
-    <div class="entry-content">
+    <div class="entry-content" data-toc-source>
       {{ content }}
     </div>
 
   </article>
-
 </div>

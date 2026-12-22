@@ -34,6 +34,15 @@
       source = parts[0].replace(/\/+$/, "") + "/" + eventSlug +
                (parts[1] ? "?" + parts[1] : "");
     }
+    /* Cal.com bekommt das Farbschema der Seite mit, damit der Kalender
+       nicht als weisser Block im dunklen Layout steht. Ein bereits in der
+       URL gesetztes theme wird dabei ersetzt. */
+    var scheme = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light";
+    source = source.replace(/([?&])theme=[^&]*/, "$1theme=" + scheme);
+    if (source.indexOf("theme=") === -1) {
+      source += (source.indexOf("?") === -1 ? "?" : "&") + "theme=" + scheme;
+    }
+
     var title = container.getAttribute("data-cal-title") || "Terminbuchung";
     var consent = container.querySelector("[data-chess-consent]");
 

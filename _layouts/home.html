@@ -2,53 +2,236 @@
 layout: default
 ---
 
+{%- comment -%}
+  Startseite.
+
+  Aufbau:  Hero mit Kennzahlen -> Beitraege mit Kategoriefilter -> Themenkacheln.
+
+  Die Kennzahlen werden aus den vorhandenen Beitraegen berechnet, nicht von
+  Hand gepflegt. Sie stimmen damit auch nach dem naechsten Beitrag noch.
+{%- endcomment -%}
+
+{%- assign posts_total   = site.posts | size -%}
+{%- assign cats_total    = site.categories | size -%}
+{%- assign newest        = site.posts | first -%}
+{%- assign oldest        = site.posts | last -%}
+{%- assign locked_posts  = site.posts | where: "protected", true -%}
+{%- assign locked_total  = locked_posts | size -%}
+
 <div class="container container-wide">
 
-  <header class="site-hero">
-    <span class="eyebrow">Blog</span>
-    <h1>Willkommen in meinem <em>persönlichem</em> Blog.</h1>
-    <p>{{ site.description }} — geschrieben mit langsamen Sätzen und einer Tasse Kaffee in der Hand.</p>
-  </header>
+  <section class="hero">
 
-  <div class="ornament"><span>※</span></div>
+    <div class="hero-copy">
+      <span class="eyebrow">{{ site.hero_eyebrow | default: "Notizen aus Mathematik, Alltag und Schach" }}</span>
 
-  <div class="post-list">
+      <h1>Über Zahlen, Ausdauer und <span class="accent">gute Züge</span>.</h1>
 
-    {% for post in site.posts %}
-      {% assign gradient = post.thumbnail_gradient | default: "radial-gradient(circle at 30% 25%, #f3d2a8 0%, transparent 45%), radial-gradient(circle at 75% 70%, #b85c38 0%, transparent 55%), linear-gradient(135deg, #e8c39a 0%, #c97b5a 60%, #6e2f17 100%)" %}
+      <p class="hero-lead">{{ site.hero_lead | default: site.description }}</p>
 
-      <article class="post-card{% if forloop.first %} featured{% endif %}">
-        <a href="{{ post.url | relative_url }}" class="post-card-thumb" style="background: {{ gradient }};" aria-label="{{ post.title | escape }}">
-          {% if post.image %}<img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}">{% endif %}
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#beitraege">Beiträge lesen <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="{{ '/schach/' | relative_url }}">Partie Schach spielen</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value">{{ posts_total }}</span>
+          <span class="stat-label">Beiträge</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">{{ cats_total }}</span>
+          <span class="stat-label">Themen</span>
+        </div>
+        <div class="stat">
+          <span class="stat-value">2</span>
+          <span class="stat-label">Abschlussarbeiten</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-figure" data-reveal>
+      {% include svg/hero-signal.svg %}
+      <p class="hero-figure-caption">
+        <span>Schematische Messreihe</span>
+        <span><span class="dot" aria-hidden="true"></span></span>
+      </p>
+    </div>
+
+  </section>
+
+</div>
+
+
+<div class="container container-wide" id="beitraege">
+
+  <div class="section-head">
+    <div>
+      <span class="eyebrow">Archiv</span>
+      <h2>Beiträge</h2>
+      <p>
+        {%- if newest -%}
+          Zuletzt am {% include date-de.html date=newest.date %}.
+          {%- if locked_total > 0 %} {{ locked_total }} davon {% if locked_total == 1 %}ist{% else %}sind{% endif %} passwortgeschützt.{% endif -%}
+        {%- else -%}
+          Hier erscheint bald der erste Beitrag.
+        {%- endif -%}
+      </p>
+    </div>
+
+    {%- if cats_total > 1 %}
+    <div class="filter-bar" data-filter-bar role="group" aria-label="Beiträge nach Thema filtern">
+      <button class="chip" type="button" data-filter="*" aria-pressed="true">Alle</button>
+      {%- for cat in site.categories %}
+        <button class="chip" type="button" data-filter="{{ cat[0] | slugify }}" aria-pressed="false">{{ cat[0] }}</button>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+  </div>
+
+  <div class="post-list" data-post-list>
+
+    {%- for post in site.posts %}
+      {%- assign cat_slugs = "" -%}
+      {%- for cat in post.categories -%}
+        {%- assign cat_slugs = cat_slugs | append: cat | slugify | append: "|" -%}
+      {%- endfor %}
+
+      <article class="post-card{% if forloop.first %} featured{% endif %}"
+               data-categories="{{ cat_slugs }}"
+               data-reveal data-reveal-delay="{{ forloop.index0 | times: 70 }}">
+
+        <a class="post-card-thumb" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+          {%- if post.image -%}
+            <img src="{{ post.image | relative_url }}" alt="">
+          {%- else -%}
+            {% include post-cover.html post=post %}
+          {%- endif -%}
+          {%- if post.protected %}
+          <span class="thumb-lock" title="Passwortgeschützt">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/>
+              <path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/>
+            </svg>
+          </span>
+          {%- endif %}
         </a>
+
         <div class="post-card-body">
-          {% if forloop.first %}<span class="featured-badge">Aktueller Beitrag</span>{% endif %}
-          {% if post.protected %}<span class="protected-badge" title="Dieser Beitrag ist passwortgeschützt">&#128274; Privat</span>{% endif %}
+
+          {%- if forloop.first or post.protected %}
+          <div class="badge-row">
+            {%- if forloop.first %}<span class="badge badge-featured">Neuester Beitrag</span>{% endif %}
+            {%- if post.protected %}<span class="badge badge-locked">Privat</span>{% endif %}
+          </div>
+          {%- endif %}
+
           <div class="post-meta">
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: site.date_format }}</time>
-            {% if post.categories.size > 0 %}
-              <span>·</span>
-              <span class="post-categories">{% for cat in post.categories %}<a href="#">{{ cat }}</a>{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
-            {% endif %}
-            {% if post.reading_time %}<span>·</span><span>{{ post.reading_time }} min Lesezeit</span>{% endif %}
+            <time datetime="{{ post.date | date_to_xmlschema }}">{% include date-de.html date=post.date %}</time>
+            {%- if post.categories.size > 0 %}
+              <span class="sep" aria-hidden="true">/</span>
+              <span>{% for c in post.categories %}{{ c | capitalize }}{% unless forloop.last %}, {% endunless %}{% endfor %}</span>
+            {%- endif %}
+            {%- if post.reading_time %}
+              <span class="sep" aria-hidden="true">/</span>
+              <span>{{ post.reading_time }} min</span>
+            {%- endif %}
           </div>
-          <h2><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
-          <div class="excerpt">
-            {% comment %}
-              Geschuetzte Beitraege haben keinen Auszug - ihr Inhalt liegt
+
+          <h2 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h2>
+
+          <p class="excerpt">
+            {%- comment -%}
+              Geschuetzte Beitraege haben keinen Auszug. Ihr Inhalt liegt
               verschluesselt vor und soll hier auch nicht angedeutet werden.
-              Stattdessen erklaeren wir kurz, was den Leser erwartet.
-            {% endcomment %}
-            {% if post.protected %}
-              {{ post.teaser | default: "Dieser Beitrag ist nur mit Passwort lesbar. Wenn du es von mir hast, kommst du mit einem Klick hinein." }}
-            {% else %}
+            {%- endcomment -%}
+            {%- if post.protected -%}
+              {{ post.teaser | default: "Passwortgeschützt. Frag mich, wenn du reinlesen möchtest." }}
+            {%- else -%}
               {{ post.excerpt | strip_html | truncate: 220 }}
-            {% endif %}
-          </div>
-          <a class="read-more" href="{{ post.url | relative_url }}">{% if post.protected %}Mit Passwort öffnen{% else %}Weiterlesen{% endif %}</a>
+            {%- endif -%}
+          </p>
+
+          <span class="read-more">
+            {%- if post.protected %}Mit Passwort öffnen{% else %}Weiterlesen{% endif %}
+            <span class="arrow" aria-hidden="true">→</span>
+          </span>
+
         </div>
       </article>
-    {% endfor %}
+    {%- endfor %}
+
+    <p class="empty-note" data-empty-note hidden>Zu diesem Thema gibt es noch keinen Beitrag.</p>
+
+  </div>
+
+</div>
+
+
+<div class="container container-wide">
+
+    <div class="section-head">
+    <div>
+      <span class="eyebrow">Außerdem hier</span>
+      <h2>Längere Sachen</h2>
+    </div>
+  </div>
+
+  <div class="topic-grid">
+
+    <a class="topic-card" href="{{ '/bachelorarbeit/' | relative_url }}" style="--tint: var(--accent);" data-reveal>
+      <span class="topic-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 17c3-9 6 3 9-6s6 3 9-4"/>
+        </svg>
+      </span>
+      <h3>Bachelorarbeit</h3>
+      <p>Warum Systeme im falschen Zustand feststecken — Metastabilität im verdünnten Curie-Weiss-Modell, ohne Formelangst erzählt.</p>
+      <span class="topic-card-cta">Lesen →</span>
+    </a>
+
+    <a class="topic-card" href="{{ '/masterarbeit/' | relative_url }}" style="--tint: var(--violet);" data-reveal data-reveal-delay="80">
+      <span class="topic-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="6" cy="7" r="2"/><circle cx="18" cy="8" r="2"/>
+          <circle cx="9" cy="18" r="2"/><circle cx="17" cy="17" r="2"/>
+          <path d="M8 7.5 16 8M7.2 8.9 8.6 16M10.9 17.6 15 17.2M17.7 10 17.2 15"/>
+        </svg>
+      </span>
+      <h3>Masterarbeit</h3>
+      <p>Zufällige Punkte, ihre Nachbarschaften und was daraus über die Geometrie des Zufalls folgt.</p>
+      <span class="topic-card-cta">Lesen →</span>
+    </a>
+
+    <a class="topic-card" href="{{ '/schach/' | relative_url }}" style="--tint: var(--teal);" data-reveal data-reveal-delay="160">
+      <span class="topic-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 20h6M8.5 20c0-2.5 1-3.5 1.5-5M15.5 20c0-3-1.5-4.5-4.5-5.5 0 0 .5-1.5 2-2"/>
+          <path d="M13 4.5c2.6.6 4.5 2.8 4.5 5.5h-3l-1 2-3-1"/>
+          <path d="M13 4.5 11 3l-.5 2.2-2.3.6L7 8.5"/>
+        </svg>
+      </span>
+      <h3>Schach spielen</h3>
+      <p>Eine Partie am Brett, nicht am Bildschirm. Blitz, Schnellschach oder ganz ohne Uhr — Termin aussuchen und kommen.</p>
+      <span class="topic-card-cta">Termin wählen →</span>
+    </a>
+
+    <a class="topic-card" href="{{ '/ueber-mich/' | relative_url }}" style="--tint: var(--amber);" data-reveal data-reveal-delay="240">
+      <span class="topic-card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8.5" r="3.5"/>
+          <path d="M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6"/>
+        </svg>
+      </span>
+      <h3>Über mich</h3>
+      <p>Wer das hier schreibt, womit er seine Tage verbringt und wie du ihn erreichst.</p>
+      <span class="topic-card-cta">Ansehen →</span>
+    </a>
 
   </div>
 
